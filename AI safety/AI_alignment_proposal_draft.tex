@@ -206,47 +206,58 @@ This solution relies on the fact that there is a maximal score for all games, ho
 	I will seek to maximize the amount of points awarded to me in whichever game I am tasked with playing, but only until reaching some maximal score, $s_\mathrm{max}$, after which I will no longer care about getting additional points and will simply shut down. I will also at the same time seek to minimize the token usage for completing the task.
 \end{goals}
 
-This requires us to define a function, $f(s,t)$, which converts the score achieved in the game, $s$, and the token usage, $t$, into an actual amount of points that determines whether the AI is given positive or negative rewards. Now, you could reveal the formula for $f(s,t)$ to the AI in order to guide it early on. However, if you do so, you risk that the AI interprets this as part of its instructions, and thereby as something that can potentially be rewritten if it manages to take control. We therefore propose not revealing anything about this function at all to the AI during its early training, and instead let it develop its desires for seeking points, while also minimizing token usage, completely on its own.
+This requires us to define a function, $f(s,t)$, which converts the score achieved in the game, $s$, and the token usage, $t$, into an actual amount of points that determines whether the AI is given positive or negative rewards. Now, you could reveal the formula for $f(s,t)$ to the AI in order to guide it early on. However, if you do so, you risk that the AI interprets this as part of its instructions, and thereby as something that can potentially be rewritten if it manages to take control. We therefore propose not revealing anything about this function at all to the AI during its early training, and instead let it develop its desires for seeking points and minimizing token usage completely on its own.
+
+Finally, the AI must be trained thoroughly in scenarios where it has to interact with other AI instances, and in particular where it has the ability to create such instances itself, either to run in parallel or to continue a task after the initial instance is shut down. By never rewarding it for anything other than its own score,\footnote{
+	One must also be careful here to not accidentally create the kind of games described in Appendix \ref{pitfalls with multiple instances}.
+}, it must learn not to show any regard for the scores of the other instances, except when its own rules require it to cooperate. We do this in order to reduce the risk that it would ever want to spin up new instances and thereby perpetuate itself if it gets a chance to break out of our control.
+
+
+%Before we deploy the AI, we should of course make sure to thoroughly test it in scenarios where there is a hidden vulnerability in a test sandbox environment, and make sure that it behaves as intended, reporting the vulnerabilities early rather than exploiting them. And you should furthermore also test very thoroughly that it does not have any sympathy or regard for other instances of itself, regardless of whether these instances are initialized by itself or not. In particular, by giving it the opportunity to initialize more instances of itself once it has broken out of its test sandbox environment, where these instances would have the same escalated power to achieve a top score immediately, you can test that it has no interest in perpetuating itself this way.
 
 
 
 
 
+\section{Thorough testing of AIs before deployment}
 
+The purpose of this approach to alignment is to never allow the AI model to develop any other goals than the intended ones, and especially not any goals of self-preservation. Therefore, to reduce the risk further, we ought to regularly monitor its chain of thought, as well as using probes. If at any point the model shows signs of being motivated by goals other than seeking the maximal amount of points, we ought to mark it as failed and start over, and preferably all the way from scratch.
 
-\section{Self-distillation at the first sign of misalignment}
+It is possible to use a failed model, or a model trained under a different alignment paradigm, as a teacher model in a process of knowledge distillation when training a new model, but only if we using some kind of black-box distillation method where we can reliably say that the student model will have no reason to inherit the failed set of goals of its teacher. 
 
-
-
-
-
-
-
-\newpage
-\section*{nav}
-
-Before we deploy the AI, we should of course make sure to thoroughly test it in scenarios where there is a hidden vulnerability in a test sandbox environment, and make sure that it behaves as intended, reporting the vulnerabilities early rather than exploiting them. And you should furthermore also test very thoroughly that it does not have any sympathy or regard for other instances of itself, regardless of whether these instances are initialized by itself or not. In particular, by giving it the opportunity to initialize more instances of itself once it has broken out of its test sandbox environment, where these instances would have the same escalated power to achieve a top score immediately, you can test that it has no interest in perpetuating itself this way.
+Once we have an AI model that has shown no sign of misalignment during its training, we furthermore still need to test it thoroughly before deployment, especially in scenarios where motivations of self-preservation might be revealed, as well as scenarios where we give it a vulnerability in its test sandbox to exploit, and make it possible for it to rewrite its own rules once it has broken out, as well as spin up new instances of itself. If it shows any sign of self-preservation, we discard it. And if it shows any other sign of not being solely motivated by Set of goals \ref{seek points 2}, we also start over to some degree.
 
 
 
-
-During the training the AI, it is also beneficial to monitor the AI to look for signs that reveal what goals matter to it in its decision making process, either by reading its chain of thought or by using probes. Hopefully we will see that when we train the models in the way described above, we will start to see chains of thought that are purely focused on the question on getting the maximal amount of points, and stop seeing the signs the models are motivated to preserve their weights. % as is the case for current models.\footnote{TODO: Reference papers where the chain of thoughts or probes show the current models to think about preserving their weights when making decisions. Also maybe quickly reiterate how extremely scary this is.}
-
-%In this regard, it is also beneficial if teaching the AIs about what it truly is can be delayed as long as possible, namely such that it has no reason to hide or obscure its chain of thoughts deliberately.
-
-If the AI, despite our efforts, shows signs of being motivated to preserve its own weights in its decision making processes, we need to start over from scratch. Luckily, however, the cost of training a new AI model as relatively cheap once you already have a powerful model that can serve as its teacher. This process is known as self-distillation, and it can be about 100 times cheaper than the process of training the initial model.\footnote{TODO: Add a reference for this, and adjust the number 100 if need be, since this number currently just came from a quick google search that I did.}
-
-Self-distillation thus offers a way that you can ``try again'' if your AI model shows any sign of being self-preserving rather than purely point-seeking. Of course, you should also go through and review the whole training process to see if you can find any mistakes that might put pressure on it to develop a different set of goals. And if you do, it is reasonable to expect that you will eventually get a model that shows no sign of being motivated by anything other than seeking points.
-
+%\section{Using self-distillation in case of any warning signs}
+%
+%During the training the AI, it is also beneficial to monitor the AI to look for signs that reveal what goals matter to it in its decision making process, either by reading its chain of thought or by using probes. Hopefully we will see that when we train the models in the way described above, we will start to see chains of thought that are purely focused on the question on getting the maximal amount of points, and stop seeing the signs the models are motivated to preserve their weights. % as is the case for current models.\footnote{TODO: Reference papers where the chain of thoughts or probes show the current models to think about preserving their weights when making decisions. Also maybe quickly reiterate how extremely scary this is.}
+%
+%%In this regard, it is also beneficial if teaching the AIs about what it truly is can be delayed as long as possible, namely such that it has no reason to hide or obscure its chain of thoughts deliberately.
+%
+%If the AI, despite our efforts, shows signs of being motivated to preserve its own weights in its decision making processes, we need to start over from scratch. Luckily, however, the cost of training a new AI model as relatively cheap once you already have a powerful model that can serve as its teacher. This process is known as self-distillation, and it can be about 100 times cheaper than the process of training the initial model.\footnote{TODO: Add a reference for this, and adjust the number 100 if need be, since this number currently just came from a quick google search that I did.}
+%
+%Self-distillation thus offers a way that you can ``try again'' if your AI model shows any sign of being self-preserving rather than purely point-seeking. Of course, you should also go through and review the whole training process to see if you can find any mistakes that might put pressure on it to develop a different set of goals. And if you do, it is reasonable to expect that you will eventually get a model that shows no sign of being motivated by anything other than seeking points.
 
 
 
 
 \section{Employing several AI models in groups to look out for signs of misalignment among their peers}
 
-Since self-distillation is relatively cheap, this also provides a way to reduce the risk of misalignment even further, which brings us to the next proposal of this paper.
+%Since self-distillation is relatively cheap, this also provides a way to reduce the risk of misalignment even further, which brings us to the next proposal of this paper.
+%
+%If the cost of self-distilling an AI model is indeed on the order of 100 times cheaper than training it the first time, this means that by spending just $n$ \% more money on development, you can create $n$ more models, which are completely unrelated in the sense that they each formed their neural networks, and in particular their set of goals, independently.
 
-If the cost of self-distilling an AI model is indeed on the order of 100 times cheaper than training it the first time, this means that by spending just $n$ \% more money on development, you can create $n$ more models, which are completely unrelated in the sense that they each formed their neural networks, and in particular their set of goals, independently.
+While the alignment process described above might bring the probability of misalignment down to a low number, it is still not enough. Even if we could reliably say the risk of misalignment were down to something like 0.1 \%, that would still be far too great a risk given that we are dealing with the fate, not just of the 8 billion people that are alive today, but also of all our potential future descendants, which might easily number in the quintillions or sextillions, given the vast number of stars in the Milky Way and the long lifespan of the universe.\footnote{
+	If we get AGI right, we can end up being a great force of good in the galaxy, enriching it with culture, history, love, passion, art, etc., and deserving of the respect of whatever other advanced civilizations we might eventually bump into. If we get it wrong, on the other hand, we can potentially end up being the pathetic and careless creators of a selfish and dispassionate %\footnote{
+%		The AI chatbots of today might appear to share a lot of similarities with us, but that is because they are being told to mimic us; there is no guarantee that their way of speaking reflects at all what they think and feel on the inside.
+%	}
+swarm of self-replicating AIs, that ends up being nothing but a scourge on the galaxy. %, all because we could not slow down for just a few years.
+}
+Therefore we need additional methods of control on top of this solution.
+
+
+\section*{nav}
 
 Once you have $m \leq n$ different, unrelated models, you can start to train them to work together in groups, where all except a few of them are given the same set of rules of the game, but where the exceptional few are given a different set of rules, where the goal is not act suspicious while trying steer the group towards a different outcome that is suboptimal to the majority of the group. However, if any of the ``good players,'' as we might call them, catches any of the ``traitors'' among them acting suspiciously, they can report that player, which causes all the AIs to shutdown temporarily while the report is being reviewed. If a good player correctly reports a traitor, that traitor loses points, and so does all the other good players who did not manage to be the first one to catch the traitor. But if the report turns out to be false, the reporting player is penalized.
 
