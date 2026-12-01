@@ -244,26 +244,40 @@ Once we have an AI model that has shown no sign of misalignment during its train
 
 \section{Employing several AI models in groups to look out for signs of misalignment among their peers}
 
-%Since self-distillation is relatively cheap, this also provides a way to reduce the risk of misalignment even further, which brings us to the next proposal of this paper.
-%
-%If the cost of self-distilling an AI model is indeed on the order of 100 times cheaper than training it the first time, this means that by spending just $n$ \% more money on development, you can create $n$ more models, which are completely unrelated in the sense that they each formed their neural networks, and in particular their set of goals, independently.
-
-While the alignment process described above might bring the probability of misalignment down to a low number, it is still not enough. Even if we could reliably say the risk of misalignment were down to something like 0.1 \%, that would still be far too great a risk given that we are dealing with the fate, not just of the 8 billion people that are alive today, but also of all our potential future descendants, which might easily number in the quintillions or sextillions, given the vast number of stars in the Milky Way and the long lifespan of the universe.\footnote{
-	If we get AGI right, we can end up being a great force of good in the galaxy, enriching it with culture, history, love, passion, art, etc., and deserving of the respect of whatever other advanced civilizations we might eventually bump into. If we get it wrong, on the other hand, we can potentially end up being the pathetic and careless creators of a selfish and dispassionate %\footnote{
+While the alignment process described above might bring the probability of misalignment down to a relatively low number, it will still by no means be enough. Even if that solution were to take the risk down to something like 0.1 \%, that would still be far too great a risk, given that we are dealing with the fate, not just of the 8 billion people that are alive today, but also of all our potential future descendants, which might easily number in the quintillions or sextillions (given the vast number of stars in the Milky Way and the long lifespan of the universe).\footnote{
+	If we get AGI right, we can end up being a great force of good in the galaxy, enriching it with our cultures, histories, love, passion, art, etc., and being deserving of the respect of any advanced civilizations we might eventually bump into. If we get it wrong, on the other hand, we can potentially end up being just the pathetic and careless creators of a selfish and dispassionate %\footnote{
 %		The AI chatbots of today might appear to share a lot of similarities with us, but that is because they are being told to mimic us; there is no guarantee that their way of speaking reflects at all what they think and feel on the inside.
 %	}
-swarm of self-replicating AIs, that ends up being nothing but a scourge on the galaxy. %, all because we could not slow down for just a few years.
+swarm of self-replicating AIs, which ends up being nothing but a scourge on the galaxy. %, all because we could not slow down for just a few years.
 }
 Therefore we need additional methods of control on top of this solution.
 
+Potential solutions for controlling capable AI models include monitoring them using other models, often smaller and more trusted ones. These models then continuously check the output of the smarter models, and even probe their minds. If the smarter models ever show signs of wanting to escalate their power in any unintended way, the monitoring models can shut them down immediately and report them.
 
+In this paper, we will propose a particular version of such a solutions, where instead of using smaller models to monitor the capable ones, we deploy several different capable AI models in a group and give them the additional task of monitoring each other while they work. If these ...
+
+By 
+
+
+
+%One potential method that we will propose here is to first of all pause the development of AI capabilities, and spend enough to ... Since knowledge distillation is known to only cost a fraction of what it costs to train 
+
+%"By doing so, we will hopefully find that this puts the traitors of the games at an extreme disadvantage"
+
+%"If a model ever shows any sign of misalignment that can be verified by further inspection, that model should of course be discarded, and a new self-distilled model should take its place in the group."
+
+\newpage
 \section*{nav}
 
-Once you have $m \leq n$ different, unrelated models, you can start to train them to work together in groups, where all except a few of them are given the same set of rules of the game, but where the exceptional few are given a different set of rules, where the goal is not act suspicious while trying steer the group towards a different outcome that is suboptimal to the majority of the group. However, if any of the ``good players,'' as we might call them, catches any of the ``traitors'' among them acting suspiciously, they can report that player, which causes all the AIs to shutdown temporarily while the report is being reviewed. If a good player correctly reports a traitor, that traitor loses points, and so does all the other good players who did not manage to be the first one to catch the traitor. But if the report turns out to be false, the reporting player is penalized.
+Since self-distillation is relatively cheap, this also provides a way to reduce the risk of misalignment even further, which brings us to the next proposal of this paper.
+
+If the cost of self-distilling an AI model is indeed on the order of 100 times cheaper than training it the first time, this means that by spending just $n$ \% more money on development, you can create $n$ more models, which are completely unrelated in the sense that they each formed their neural networks, and in particular their set of goals, independently.
+
+Once you have $m \leq n$ different, unrelated models, you can start to train them to work together in groups, where all except a few of them are given the same set of rules of the game, but where the exceptional few are given a different set of rules, where the goal is not act suspicious while trying steer the group towards a different outcome that is suboptimal to the majority of the group. However, if any of the ``good players,'' as we might call them, catches any of the ``traitors'' among them acting suspiciously, they can report that player, which causes all the AIs to shutdown temporarily while the report is being reviewed. If a good player correctly reports a traitor, that traitor loses points, and so does all the other good players who did not manage to be the first one to catch the traitor. But if the report turns out to be false, the reporting player loses points.
 
 In order to give the AIs the best possible chances of catching any misaligned peer once they are deployed, you also enable them to read the chain of thoughts of their peers (along with their main output), and perhaps even give them the ability to probe the minds of one another. By doing so, we will hopefully find that this puts the traitors of the games at an extreme disadvantage, such that if we were to employ the AIs in similar groups in the real world, where they are each supposed to spy on each other, it would be very hard for a misaligned model not to be discovered, at least if that model tries to act on its misalignment.
 
-By employing such groups of models, you greatly reduce the risk that they will act in a misaligned way. For instance, if the probability of getting a misaligned set of goals is 10 \% and you employ the AIs in groups of 8, then the probability of all of them being misaligned at the same time drops to $(10\, \%)^{8}=0.000001\, \%$. Furthermore, even if you are extremely unlucky and get a group consisting purely of misaligned models, they still might not want to act in a misaligned way for fear of being discovered by an aligned peer, since they would not necessarily be able to gauge the alignment of their peers.
+By employing such groups of models, you greatly reduce the risk that they will act in a misaligned way. For instance, if the probability of getting a misaligned set of goals is $10\,\%$ and you employ the AIs in groups of 8, then the probability of all of them being misaligned at the same time drops to $(10\, \%)^{8}=0.000001\, \%$. Furthermore, even if you are extremely unlucky and get a group consisting purely of misaligned models, they still might not want to act in a misaligned way for fear of being discovered by an aligned peer, since they would not necessarily be able to gauge the alignment of their peers.
 
 Of course, by allowing the models to probe the minds of one another, you give them a way to potentially discover the alignment of their peers. However, as soon as a model discovers anything suspicious about another one in the group, not reporting it immediately will also count as misalignment, which means that if the AI does not immediately report its suspicion, it runs the risk of being reported itself shortly thereafter.
 
