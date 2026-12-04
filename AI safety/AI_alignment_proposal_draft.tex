@@ -343,15 +343,17 @@ So no, we cannot simply ``shut it off at the wall.''
 
 \section{A comment on the potential benefits of AGI}\label{commnet}
 
-This appendix does not relate directly to the topic of this paper/research proposal, and should therefore be removed for the final version.\footnote{
+This appendix does not relate directly to the topic of alignment and control, and should therefore be removed for the final version.\footnote{
 	My plan, by the way, is to look for someone within the field who would be interested in co-authoring a final version of this draft.
 }
-But I want to follow up on the previous appendix with a comment on how ridiculous it is to race towards human-level AGI (let alone ASI, which is just downright insane in my opinion) and not take the time required to ensure its safety.
+But I want to follow up on the previous appendix with a comment on how ridiculous it is to race towards human-level AGI (let alone ASI) and not take the time required to ensure its safety.
 
 Even if we are magically able to stumble our way to an aligned AGI without slowing down, despite the apparent small likelihood of this, what would we actually win by doing so? The industrial explosion that would follow the development of such an AGI would propel the world very quickly into a post-scarcity world, where anyone can get pretty much anything they want, and where our natural rate of birth would not be able to keep up at all with the continuous increase of wealth for many generations to come. Although such a development sounds great in a lot of ways, it also means that everyone in the world is forced to quickly come to terms with an entirely new reality, and will for most part have to find completely new sources of meaning in life. Are we really better of racing towards this radical change of the world, rather than delaying it just the 10--15 years or so it would take to increase the safety of the technology enough reduce the risk of total human extinction by many order of magnitude?\footnote{
 	Hopefully, the proposals of this paper will help to show that such advances in the safety of the technology is indeed achievable in such a time span.
 }
-I believe that many people would rather want to approach this future at a slower pace, even regardless of the risk of extinction, which makes this race all the more absurd.
+I believe that many people would rather want to approach this future at a slower pace, even regardless of the risk of extinction, which makes the race towards AGI all the more absurd.
+
+The fact that that an industrial explosion, if it goes well, will propel us quickly into a post-scarcity world also makes the idea that we are in a race to get there absurd. With the possible exception of the very brief transition period, there are otherwise no winners and losers in an AGI-driven industrial explosion. Either every single person on the planet wins or every single person on the planet loses.
 
 
 
@@ -366,9 +368,18 @@ I believe that many people would rather want to approach this future at a slower
 
 \section{Trackers and remote off switches in chips}\label{remote off swithes}
 
-(Similarly to the previous one, this appendix will likely also not be included in the final version of this paper/proposal, and the same goes for all appendices below as well that are not directly referenced in the main body of the paper.)
 
-Given the danger laid out in Appendix \ref{doom}, we can hopefully persuade the American government, as well as governments of other chip-producing nations, to at least install trackers and/or remote off switches in future chips that are produced, such that these do not have to be rolled out and installed in companies all over the world in the chaotic aftermath of an AGI breakout. The sooner this can be done, the better, since we do not really know how far away we are from developing AGIs that are powerful enough to be able to cause such an industrial explosion.
+Given the danger described in Appendix \ref{doom}, it would be a good idea for the governments of chip-producing nations to start installing remote off switches, and potentially trackers as well, in the chips they produce, such that these do not have to be rolled out and installed in companies all over the world after an AGI breakout. The sooner this can be done, the better, since we do not really know how far away we are from developing AGIs that are powerful enough to be able to cause such an industrial explosion and arms explosion, in case we fail to pause the development.
+
+
+
+
+
+
+\section{Examples of pitfalls when AI instances can interact with each other}\label{pitfalls with multiple instances}
+
+...
+
 
 
 
@@ -377,13 +388,7 @@ Given the danger laid out in Appendix \ref{doom}, we can hopefully persuade the 
 \section{Employing several AI models in groups to look out for signs of misalignment among their peers}
 
 
-In this appendix, we propose an idea for controlling powerful AI models, by deploying them in groups and giving them the additional task of monitoring each other while they work.
-
-In order for this proposal to work, ...
-
-
-\newpage
-\section*{nav}
+%In this appendix, we propose an idea for controlling powerful AI models, by deploying them in groups and giving them the additional task of monitoring each other while they work.
 
 While the alignment process described above might bring the probability of misalignment down to a relatively low number, it will still by no means be enough. Even if that solution were to take the risk down to something like 0.1 \%, that would still be far too great a risk, given that we are dealing with the fate, not just of the 8 billion people that are alive today, but also of all our potential future descendants, which might easily number in the quintillions or sextillions (given the vast number of stars in the Milky Way and the long lifespan of the universe).\footnote{
 	If we get AGI right, we can end up being a great force of good in the galaxy, enriching it with our cultures, histories, love, passion, art, etc., and being deserving of the respect of any advanced civilizations we might eventually bump into. If we get it wrong, on the other hand, we can potentially end up being just the pathetic and careless creators of a selfish and dispassionate %\footnote{
@@ -395,9 +400,15 @@ Therefore we need additional methods of control on top of this solution.
 
 Potential solutions for controlling capable AI models include monitoring them using other models, often smaller and more trusted ones. These models then continuously check the output of the smarter models, and even probe their minds. If the smarter models ever show signs of wanting to escalate their power in any unintended way, the monitoring models can shut them down immediately and report them.
 
-In this paper, we will propose a particular version of such a solutions, where instead of using smaller models to monitor the capable ones, we deploy several different capable AI models in a group and give them the additional task of monitoring each other while they work. If these ...
+Here we will propose a particular version of such a solutions, where instead of using smaller models to monitor the capable ones, we deploy several different capable AI models in a group and give them the additional task of monitoring each other while they work, and require them to all sign off on any output from the group that affects the outside world.
+The idea is that if these models are all completely unrelated, having been trained on disjoint training sets, the probability of them being misaligned might be mostly uncorrelated. And if this is true, we can thus potentially turn the initial probability of misalignment, $p$, into $p^n$, where $n$ is the number of models in the group.\footnote{
+	This formula, $p^n$, assumes that the probability of a rouge group of AI models is exactly equal to the probability that they are all misaligned individually, which is of course a simplifying assumption. On one hand, if you are not careful, there is also a risk that the aligned models in the group can be fooled by the misaligned ones long enough to allow them to seize power over the group, before the aligned models can react and shut the group down in time. On the other hand, however, there is also a chance that even a fully misaligned group will not be able to act on their misalignment due to each individual model not being able to gauge the alignment of their peers and fearing being reported by a peer if they reveal their own misalignment.
+}
 
-By 
+... If a misaligned AI in the group does not manage to keep its misaligned thoughts hidden from its peers, or if it decides to actually try to act on its misalignment and is found out in time by its peers, we will of course discard the given model for good and replace it with a new one. Furthermore, if a misaligned model learns of another misaligned model within the group and does not decide to report it immediately, it will have to keep the thoughts of its new discovery hidden from the rest of the group as well, or risk being discarded.
+
+
+Of course, this approach is costly, since you need to train $n$ completely different models, and would thus require a slowdown of development. It is, however, possible that we might find some kind of process similar to knowledge distillation, where ... we can cheaply create $n$ new unrelated models, with an uncorrelated probability of misalignment, once we already have one 
 
 
 
@@ -444,15 +455,7 @@ For instance, if a frontier AI lab develops an AGI that is on the level of human
 
 
 
-\section{Letting the points be defined by an input}%\label{feedback-defined points}
 
-In Section \ref{clear objectives}, we touched on...
-
-
-
-
-
-\section{Examples of pitfalls when AI instances can interact with each other}\label{pitfalls with multiple instances}
 
 
 
@@ -466,18 +469,17 @@ In Section \ref{clear objectives}, we touched on...
 
 
 
-\section{An off switch proposal}\label{off swtich proposal}
 
 
+%\section{An interpretability proposal}
+%
+%
+%\section{Inverse training}
+%
+%
+%\section{Prisoner's dilemma idea}
 
-\section{An interpretability proposal}
 
-
-\section{Inverse training}
-
-
-
-\section{Collectible items instead of points}
 
 
 
