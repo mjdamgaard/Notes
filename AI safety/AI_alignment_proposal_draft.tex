@@ -376,9 +376,26 @@ Given the danger described in Appendix \ref{doom}, it would be a good idea for t
 
 
 
-\section{Examples of pitfalls when AI instances can interact with each other}\label{pitfalls with multiple instances}
+\section{Pitfalls when AI instances can interact}\label{pitfalls with multiple instances}
 
-...
+In this appendix, we elaborate on the pitfalls associated with allowing several instances of the same model to interact with each other, while trying to ensure that a given set of goals always constitutes an optimal strategy.
+
+If the process of training an AI model were exactly similar to the process of biological evolution, the pitfalls in question would be rather obvious: Since the instances are 100 \% related, the principle of inclusive fitness would imply that the optimal strategy would always be to try to maximize the total amount of positive rewards received among all the instances in question. Therefore, if the instances were to be instructed to oppose each other in a game, the selection process would push them towards disobeying these instruction and start working together instead.
+And although the evolutionary game of the set of goals of an AI model is more complicated than the game of biological evolution, there are, however, some similarities.
+
+To show that such similarities exists, let us first of all consider ...
+
+
+
+
+
+%For instance, suppose you make them play a game as opponents and expects them to pursue some strategy for getting the most amount of points, call it Strategy A, but you overlook another viable strategy, B, where two or more AI instances decide to join forces and assign a supporting role to all but one instance, which is the instance that is set up for victory. Assuming that these roles are assigned at random each time, it is possible for instances that pursue Strategy B to get an advantage on average over instance that pursue Strategy A. And if playing this game enough times, this puts an evolutionary pressure for the AI to be able to recognize and pursue this Strategy B. However, this requires the AI instances to sacrifice themselves as soon as they have been assigned a supporting role, forgoing their own chance at winning the game, which violates Set of goals \ref{seek points} in its intended interpretation, and therefore puts an evolutionary pressure on the AI model to alter its set of goals.
+
+%This example why you need to be very careful about the rules of the game whenever you train the AI instances in parallel. And there are also pitfalls related to training models sequentially, namely if the outcome of one training session has the ability to affect the scores given in a subsequent session. As an example, suppose that an AI finds a secret way to leave hints for how to solve the a given kind of problem for future versions of itself. If it is there are no hints left over from previous versions, it will not benefit from leaving a hint for a future version. ... Hm, maybe I'll just leave this out for now, it almost seems too niche..
+
+%Another potential pitfall is when training the AI to use sub-agents. Here is it important to never allow a sub-agent to play a different game than its parent, but to always give it the exact same rule set as its parent. Otherwise you risk creating situations where the optimal strategy for the sub-agents, in terms of how the model is ultimately rewarded, is different from the pure point-seeking strategy, which will thus put evolutionary pressure on the model to alter its set of goals.
+
+
 
 
 
@@ -429,53 +446,33 @@ Alternatively, one could propose deploying a capable model in a sandbox, where t
 
 
 
-\newpage
-\section*{nav}
 
-Since self-distillation is relatively cheap, this also provides a way to reduce the risk of misalignment even further, which brings us to the next proposal of this paper.
 
-If the cost of self-distilling an AI model is indeed on the order of 100 times cheaper than training it the first time, this means that by spending just $n$ \% more money on development, you can create $n$ more models, which are completely unrelated in the sense that they each formed their neural networks, and in particular their set of goals, independently.
-
-Once you have $m \leq n$ different, unrelated models, you can start to train them to work together in groups, where all except a few of them are given the same set of rules of the game, but where the exceptional few are given a different set of rules, where the goal is not act suspicious while trying steer the group towards a different outcome that is suboptimal to the majority of the group. However, if any of the ``good players,'' as we might call them, catches any of the ``traitors'' among them acting suspiciously, they can report that player, which causes all the AIs to shutdown temporarily while the report is being reviewed. If a good player correctly reports a traitor, that traitor loses points, and so does all the other good players who did not manage to be the first one to catch the traitor. But if the report turns out to be false, the reporting player loses points.
-
-In order to give the AIs the best possible chances of catching any misaligned peer once they are deployed, you also enable them to read the chain of thoughts of their peers (along with their main output), and perhaps even give them the ability to probe the minds of one another. By doing so, we will hopefully find that this puts the traitors of the games at an extreme disadvantage, such that if we were to employ the AIs in similar groups in the real world, where they are each supposed to spy on each other, it would be very hard for a misaligned model not to be discovered, at least if that model tries to act on its misalignment.
-
-By employing such groups of models, you greatly reduce the risk that they will act in a misaligned way. For instance, if the probability of getting a misaligned set of goals is $10\,\%$ and you employ the AIs in groups of 8, then the probability of all of them being misaligned at the same time drops to $(10\, \%)^{8}=0.000001\, \%$. Furthermore, even if you are extremely unlucky and get a group consisting purely of misaligned models, they still might not want to act in a misaligned way for fear of being discovered by an aligned peer, since they would not necessarily be able to gauge the alignment of their peers.
-
-Of course, by allowing the models to probe the minds of one another, you give them a way to potentially discover the alignment of their peers. However, as soon as a model discovers anything suspicious about another one in the group, not reporting it immediately will also count as misalignment, which means that if the AI does not immediately report its suspicion, it runs the risk of being reported itself shortly thereafter.
-
-Additionally, the safety measures described in Section \ref{high score takeover} should also implemented for these groups. In particular, AI models employed this way in the real world should be told to report whenever they discover a new way that they can potentially escalate their power. That way, if an employed AI ever discovers a vulnerability that would allow it to escalate its power, that AI would also have to immediately report this unless it wants to risk being reported by its peers (as well as losing the opportunity to grab a maximal score).
-
-%One could furthermore propose giving the AI group an optional task similar to prisoner's dilemma, where any AI is at any point free to initiate this game, without it counting as misalignment. The AIs then play a game where they take turns to answer either `yes' or `no.' If the AIs can successfully play, say, 100 rounds where all the players answer 'yes' in all the rounds, then they all achieve the maximal score. However, if only a single player answers 'no' after another player has already answered 'yes,' that player immediately gets the maximal score and the game finishes early, while all the other players lose all their points. By giving the group this game, you give them an immediate maximal (and harmless) win condition, if only they can set their competitive spirit aside and work together. But due to preference in Set of goals \ref{seek points 2} of reducing the time to complete the task, the models should generally always want to say 'no' in these games. This thus gives you assurance that the models will not collude in order to achieve a high score, and if they do (and are indeed motivated by getting points rather than e.g.\ preserving their weights), it will not cause any real harm to us humans. (I'll just leave this particular proposal out for now.)
-
-If a model ever shows any sign of misalignment that can be verified by further inspection, that model should of course be discarded, and a new self-distilled model should take its place in the group.
-
-Lastly, let us note that while employing $m$ AI models in a group will be $m$ times as costly than employing a single model, these $m$ models will be able to work on different tasks in parallel, since the task of spying on their peers should only take up a part of their work.
-%Of course, it would be a good idea to require all AI models in the group to sign off on any action that affects the outside world. But that should also only take up a small part of their work.
+\end{appendices}
 
 
 
 
+%%\newpage
+%\begin{thebibliography}{5}
+%
+%
+%
+%%\bibitem{Hall}
+%%	B.\ C.\ Hall, 
+%%	\textit{Quantum Theory for Mathematicians} 
+%%	(Springer, New York, 2013).
+%
+%
+%
+%\end{thebibliography}
 
-\newpage
-\section*{nav}
 
 
-For instance, if a frontier AI lab develops an AGI that is on the level of humans in almost all tasks, that AGI could have the potential to cause an industrial explosion. And the weights of that AGI escapes the lab somehow, either of the AGI's own accord or through a successful hack by a capable actor, it would be a nontrivial task for the governments around the world to prevent their companies from using this AGI without sufficient safety precautions. And if the global political will does not meet the task, the AGI might thus eventually grow to become powerful enough that it is able to resist any further attempts to contain it and prevent its power and influence from growing until it is in full control of the world.
-
+\end{document}
 
 
 
-
-
-
-
-
-%For instance, suppose you make them play a game as opponents and expects them to pursue some strategy for getting the most amount of points, call it Strategy A, but you overlook another viable strategy, B, where two or more AI instances decide to join forces and assign a supporting role to all but one instance, which is the instance that is set up for victory. Assuming that these roles are assigned at random each time, it is possible for instances that pursue Strategy B to get an advantage on average over instance that pursue Strategy A. And if playing this game enough times, this puts an evolutionary pressure for the AI to be able to recognize and pursue this Strategy B. However, this requires the AI instances to sacrifice themselves as soon as they have been assigned a supporting role, forgoing their own chance at winning the game, which violates Set of goals \ref{seek points} in its intended interpretation, and therefore puts an evolutionary pressure on the AI model to alter its set of goals.
-
-%This example why you need to be very careful about the rules of the game whenever you train the AI instances in parallel. And there are also pitfalls related to training models sequentially, namely if the outcome of one training session has the ability to affect the scores given in a subsequent session. As an example, suppose that an AI finds a secret way to leave hints for how to solve the a given kind of problem for future versions of itself. If it is there are no hints left over from previous versions, it will not benefit from leaving a hint for a future version. ... Hm, maybe I'll just leave this out for now, it almost seems too niche..
-
-%Another potential pitfall is when training the AI to use sub-agents. Here is it important to never allow a sub-agent to play a different game than its parent, but to always give it the exact same rule set as its parent. Otherwise you risk creating situations where the optimal strategy for the sub-agents, in terms of how the model is ultimately rewarded, is different from the pure point-seeking strategy, which will thus put evolutionary pressure on the model to alter its set of goals.
 
 
 
@@ -489,34 +486,24 @@ For instance, if a frontier AI lab develops an AGI that is on the level of human
 %
 %
 %\section{Prisoner's dilemma idea}
+%
+%One could furthermore propose giving the AI group an optional task similar to prisoner's dilemma, where any AI is at any point free to initiate this game, without it counting as misalignment. The AIs then play a game where they take turns to answer either `yes' or `no.' If the AIs can successfully play, say, 100 rounds where all the players answer 'yes' in all the rounds, then they all achieve the maximal score. However, if only a single player answers 'no' after another player has already answered 'yes,' that player immediately gets the maximal score and the game finishes early, while all the other players lose all their points. By giving the group this game, you give them an immediate maximal (and harmless) win condition, if only they can set their competitive spirit aside and work together. But due to preference in Set of goals \ref{seek points 2} of reducing the time to complete the task, the models should generally always want to say 'no' in these games. This thus gives you assurance that the models will not collude in order to achieve a high score, and if they do (and are indeed motivated by getting points rather than e.g.\ preserving their weights), it will not cause any real harm to us humans. (I'll just leave this particular proposal out for now.)
 
 
 
 
 
 
-\end{appendices}
 
 
 
 
-%\newpage
-\begin{thebibliography}{5}
+%Since self-distillation is relatively cheap, this also provides a way to reduce the risk of misalignment even further, which brings us to the next proposal of this paper.
+%
+%If the cost of self-distilling an AI model is indeed on the order of 100 times cheaper than training it the first time, this means that by spending just $n$ \% more money on development, you can create $n$ more models, which are completely unrelated in the sense that they each formed their neural networks, and in particular their set of goals, independently.
 
 
-
-
-%\bibitem{Hall}
-%	B.\ C.\ Hall, 
-%	\textit{Quantum Theory for Mathematicians} 
-%	(Springer, New York, 2013).
-
-
-
-
-
-
-\end{thebibliography}
+%Once you have $m \leq n$ different, unrelated models, you can start to train them to work together in groups, where all except a few of them are given the same set of rules of the game, but where the exceptional few are given a different set of rules, where the goal is not act suspicious while trying steer the group towards a different outcome that is suboptimal to the majority of the group. However, if any of the ``good players,'' as we might call them, catches any of the ``traitors'' among them acting suspiciously, they can report that player, which causes all the AIs to shutdown temporarily while the report is being reviewed. If a good player correctly reports a traitor, that traitor loses points, and so does all the other good players who did not manage to be the first one to catch the traitor. But if the report turns out to be false, the reporting player loses points.
 
 
 
@@ -584,9 +571,3 @@ For instance, if a frontier AI lab develops an AGI that is on the level of human
 %One could also let the AI guess at the desired weights first, and allow the users, if they want, to see the applied weights and edit them.
 
 
-
-
-
-
-
-\end{document}
