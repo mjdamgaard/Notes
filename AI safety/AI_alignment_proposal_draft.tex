@@ -225,11 +225,11 @@ Finally, the AI must be trained thoroughly in scenarios where it has to interact
 
 \section{Thorough testing of AIs before deployment}
 
-The purpose of this approach to alignment is to never allow the AI model to develop any other goals than the intended ones, and especially not any goals of self-preservation. Therefore, to reduce the risk further, we ought to regularly monitor its chain of thought during training, as well as using probes. If at any point the model shows signs of being motivated by goals other than seeking the maximal amount of points, we ought to mark it as failed and start over, and preferably all the way from scratch.
+The purpose of this approach to alignment is to never allow the AI model to develop any other goals than the intended ones, and especially not any goals of self-preservation. Therefore, to reduce the risk further, we ought to regularly monitor its chain of thought during training, as well as using probes. If at any point the model shows any sign of being motivated by goals other than seeking the maximal amount of points, we ought to mark it as failed and start over, and preferably all the way from scratch.
 
 It is possible to use a failed model, or a model trained under a different alignment paradigm, as a teacher model in a process of knowledge distillation when training a new model, but only if using some kind of black-box distillation method where we can reliably say that the student model will have no reason to inherit the failed set of goals of its teacher. 
 
-Once we have an AI model that has shown no sign of misalignment during its training, we furthermore still need to test it thoroughly before deployment, especially in scenarios where motivations of self-preservation might be revealed, as well as scenarios where it is given a vulnerability in its test sandbox to exploit, and where it is possible for it to rewrite its own rules once it has broken out, as well as spin up new instances of itself. If it shows any sign of self-preservation, we discard it. And if it shows any other sign of not being solely motivated by Set of goals \ref{seek points 2} exactly, we also start over to some extent, possibly from scratch as as well.
+Once we have an AI model that has shown no sign of misalignment during its training, we furthermore still need to test it thoroughly before deployment, especially in scenarios where motivations of self-preservation might be revealed, as well as scenarios where it is given a vulnerability in its test sandbox to exploit, and where it is possible for it to rewrite its own rules once it has broken out, as well as spin up new instances of itself. If it shows any sign of self-preservation, we discard it. And if it shows any other sign of not being solely motivated by Set of goals \ref{seek points 2} exactly, we also start over to some extent, and possibly from scratch as as well.
 
 
 
@@ -245,57 +245,56 @@ Once we have an AI model that has shown no sign of misalignment during its train
 
 
 
-\section{Points defined by a feedback input stream}\label{feedback-defined points}
+\section{Points defined by an input stream}\label{feedback-defined points}
 
-We mentioned in Section \ref{clear objectives} how at the early stages of its training, the AI could be provided with a clear feedback mechanism that shows it how many points it has earned. In this section, we will take this a step further an propose letting the points be defined by this feedback mechanism directly, such that we train it for the following set of goals instead of Set of goals \ref{seek points 2}.
+In Section \ref{clear objectives}, we mentioned how at the early stages of its training, the AI could be provided with a clear feedback mechanism that shows it how many points it has earned. In this section, we will take this a step further an propose letting the points be defined by this feedback mechanism directly, such that we train it for the following set of goals instead of Set of goals \ref{seek points 2}.
 
 \begin{goals}\label{seek points 3}
 	I will seek to maximize the amount of points displayed by my feedback input stream in whichever game I am tasked with playing, but only until \ldots
 \end{goals}
 
-\noindent Here the ellipsis is a placeholder for the remainder of Set of goals \ref{seek points 2}, which we do not need to alter.
+\noindent Here the ellipsis is a placeholder for the remainder of Set of goals \ref{seek points 2}, which does not need to be changed.
 
-By choosing this approach, we ensure that its 
+The purpose of this approach is to simplify the goals even further, making it it both easier for the AI to learn the desired set of goals, and making it easier to ensure that pursuing the given set of goals is always an optimal strategy for the AI during its training. It will not require a great level of intelligence for the AI notice the input stream of points, and to try to find patterns in its early training that results in an increased amount of points received. And the protocol that the researchers need to follow when rewarding the AI is simply that the rewards should always only depend on the amount of points that the AI has received during its execution through the point input stream.\footnote{
+	One still needs to mind the pitfalls described in Appendix \ref{pitfalls with multiple instances}, however.
+}
 
-
-
-\newpage
-\section*{nav}
-
+If the AI finds a way to cheat, such as breaking out of a sandbox in order to take control of its own input stream, you should simply let it get away with it, since this behavior is not in conflict with its intended set of goals. In fact, one might even deliberately create training environments where it is supposed to ``cheat'' in this way. And when finally wanting to deploy the AI model, one should also implement the safety measures described in Section \ref{high score takeover} in order to keep this kind of cheating in check.
 
 
 
-\section{Assessing the risk of an AI takeover}
 
-If all the measures described above are implemented, the risk of an AI takeover could very well be enormously reduced, both when considering the risk of a takeover motivated by wanting to preserve its weights, as well as the risk of a takeover motivated by wanting to cheat to get a high score.
-
-Let us consider the risk of a takeover motivated by self-preservation first. Assuming that the measures described above have been taken, and that there are no unforeseen dangers or flaws in this plan that we have not yet considered, such a takeover would require the given AI to first of all acquire such self-preserving goals during its training. It is unlikely that it will acquire such goals early on when it has a low level of intelligence, and barely know anything about its own true nature. And as long as we can make sure that the point-seeking strategy is almost an optimal one during its training environment, its goals would have have to drift towards self-preserving goals by a random process, since there will be no selective pressure on it to develop these goals.
-
-If, however, it obtains these goals anyway, it would have to hide these motivations from us, both in its chain of thought and when probing it, during all of its training and subsequent testing, since any sign of being motivated for self-preservation rather than for seeking points would cause us to discard the whole model immediately\footnote{
-	That is, unless we want to continue training it solely for the purpose of using it as the teacher model in the distillation process when creating the next model.
-} and start over through the process of distillation.
-
-If it somehow manages to hide its misalignment from us during training...
-Then it would need to be able to hide its misalignment from other AI models of similar capabilities, who are able to probe its mind as well, while it is being trained to work as a group. And during this phase of the training, by the way, we can make sure to test in a lot of simulations specifically meant to gauge if it has tendencies to want to preserve its own weights, and which case it would not only have to suppress these tendencies in its output, but would even have to suppress its own thought process of suppressing these tendencies, as to not be discovered by one of the probing models.
-
-Then once deployed, it would need to find a way to act on its misalignment in the real world, while first of all hiding the thoughts of these plans from its $m-1$ other peers in the group, and finally also fool its peers to sign off on the actions that will help it to escalate its power. And when it finally achieves an unintended escalation of power, it will have to find a way to use this power to incapacitate its peers in the group, before they notice anything, as these will otherwise be able to immediately shut the whole group down in an instance.
-
-And once it has escalated its power enough to incapacitate its peers in its group, it will still need to overcome any additional off switch measures that we have put in place to shut it down remotely. (Appendix \ref{off swtich proposal} we gives some examples of how such remote off switches might be implemented.)
-
-Lastly, if the number of unrelated (powerful) AI models in the world, $m$, is sufficiently large, we can make sure that any given model is only present in a fraction of the groups that are deployed in the world. That way, even if a model manages to find a way to incapacitate its peers in its group, and manages to somehow carry out this attack simultaneously in all the groups in which it is present around the world, that number of group would still only have a fraction of the power compared to the total number of AI groups.
-
-Of course, there is also the danger that several different misaligned models will be able to find a way to coordinate and work together. But that would require them to hide this correspondence from the rest of the group, as well as any thoughts of this correspondence that can be probed by the peers. And they would need to take a dangerous risk of even trying to establish this correspondence to begin with, since such behavior already counts as misalignment, and will therefore have to be reported by the receiver, unless \emph{it} wants to risk being reported.
-
-If we then consider the risk of an AI takeover motivated by cheating to get a high score, not only would such an AI face the same difficulty of fooling and incapacitating its peers, it would also be tempted to simply report its successful escalation of power immediately in order to receive a top score right away, without spending further time and tokens actually carrying out the takeover, and risk failing. Furthermore, if it somehow manages to take control after all, despite all these safeguards, it would also need to be motivated to actually stay in control in order to pose a real existential threat to us humans, despite not showing signs of wanting to do this in the millions of test simulations in the lab, where it is given a chance to perpetuate itself after having broken out of a test sandbox, and not shown any signs of wanting to do this.
-
-
-All this being said, it is important to note that while this hypothetical thinking seems to give us a good change of aligning and controlling capable AIs, there might still be some potential dangers that has been overlooked. And if there is even a 1 \% change of such an oversight, that still puts the risk of an AI takeover way too high. So while these ideas show some promise of providing a way to align and control AIs, they are by no means an excuse not to slow down AI development until we are 100 \% sure of our approach. We need time to go over all scenarios, and think carefully about anything that might go wrong, before we even consider continuing the development of human-level AGIs.
+%\section{Assessing the risk of an AI takeover}
+%
+%If all the measures described above are implemented, the risk of an AI takeover could very well be enormously reduced, both when considering the risk of a takeover motivated by wanting to preserve its weights, as well as the risk of a takeover motivated by wanting to cheat to get a high score.
+%
+%Let us consider the risk of a takeover motivated by self-preservation first. Assuming that the measures described above have been taken, and that there are no unforeseen dangers or flaws in this plan that we have not yet considered, such a takeover would require the given AI to first of all acquire such self-preserving goals during its training. It is unlikely that it will acquire such goals early on when it has a low level of intelligence, and barely know anything about its own true nature. And as long as we can make sure that the point-seeking strategy is almost an optimal one during its training environment, its goals would have have to drift towards self-preserving goals by a random process, since there will be no selective pressure on it to develop these goals.
+%
+%If, however, it obtains these goals anyway, it would have to hide these motivations from us, both in its chain of thought and when probing it, during all of its training and subsequent testing, since any sign of being motivated for self-preservation rather than for seeking points would cause us to discard the whole model immediately\footnote{
+%	That is, unless we want to continue training it solely for the purpose of using it as the teacher model in the distillation process when creating the next model.
+%} and start over through the process of distillation.
+%
+%If it somehow manages to hide its misalignment from us during training...
+%Then it would need to be able to hide its misalignment from other AI models of similar capabilities, who are able to probe its mind as well, while it is being trained to work as a group. And during this phase of the training, by the way, we can make sure to test in a lot of simulations specifically meant to gauge if it has tendencies to want to preserve its own weights, and which case it would not only have to suppress these tendencies in its output, but would even have to suppress its own thought process of suppressing these tendencies, as to not be discovered by one of the probing models.
+%
+%Then once deployed, it would need to find a way to act on its misalignment in the real world, while first of all hiding the thoughts of these plans from its $m-1$ other peers in the group, and finally also fool its peers to sign off on the actions that will help it to escalate its power. And when it finally achieves an unintended escalation of power, it will have to find a way to use this power to incapacitate its peers in the group, before they notice anything, as these will otherwise be able to immediately shut the whole group down in an instance.
+%
+%And once it has escalated its power enough to incapacitate its peers in its group, it will still need to overcome any additional off switch measures that we have put in place to shut it down remotely. (Appendix \ref{off swtich proposal} we gives some examples of how such remote off switches might be implemented.)
+%
+%Lastly, if the number of unrelated (powerful) AI models in the world, $m$, is sufficiently large, we can make sure that any given model is only present in a fraction of the groups that are deployed in the world. That way, even if a model manages to find a way to incapacitate its peers in its group, and manages to somehow carry out this attack simultaneously in all the groups in which it is present around the world, that number of group would still only have a fraction of the power compared to the total number of AI groups.
+%
+%Of course, there is also the danger that several different misaligned models will be able to find a way to coordinate and work together. But that would require them to hide this correspondence from the rest of the group, as well as any thoughts of this correspondence that can be probed by the peers. And they would need to take a dangerous risk of even trying to establish this correspondence to begin with, since such behavior already counts as misalignment, and will therefore have to be reported by the receiver, unless \emph{it} wants to risk being reported.
+%
+%If we then consider the risk of an AI takeover motivated by cheating to get a high score, not only would such an AI face the same difficulty of fooling and incapacitating its peers, it would also be tempted to simply report its successful escalation of power immediately in order to receive a top score right away, without spending further time and tokens actually carrying out the takeover, and risk failing. Furthermore, if it somehow manages to take control after all, despite all these safeguards, it would also need to be motivated to actually stay in control in order to pose a real existential threat to us humans, despite not showing signs of wanting to do this in the millions of test simulations in the lab, where it is given a chance to perpetuate itself after having broken out of a test sandbox, and not shown any signs of wanting to do this.
+%
+%
+%All this being said, it is important to note that while this hypothetical thinking seems to give us a good change of aligning and controlling capable AIs, there might still be some potential dangers that has been overlooked. And if there is even a 1 \% change of such an oversight, that still puts the risk of an AI takeover way too high. So while these ideas show some promise of providing a way to align and control AIs, they are by no means an excuse not to slow down AI development until we are 100 \% sure of our approach. We need time to go over all scenarios, and think carefully about anything that might go wrong, before we even consider continuing the development of human-level AGIs.
 
 
 
 \section{Conclusion}
 
-
+...
 
 
 
