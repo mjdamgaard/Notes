@@ -343,10 +343,10 @@ So no, we cannot simply ``shut it off at the wall.''
 
 \section{A comment on the potential benefits of AGI}\label{commnet}
 
-This appendix does not relate directly to the topic of alignment and control, and should therefore be removed for the final version.\footnote{
-	My plan, by the way, is to look for someone within the field who would be interested in co-authoring a final version of this draft.
-}
-But I want to follow up on the previous appendix with a comment on how ridiculous it is to race towards human-level AGI (let alone ASI) and not take the time required to ensure its safety.
+This appendix does not relate directly to the topic of alignment and control, and should therefore be removed for the final version. %\footnote{
+%	My plan, by the way, is to look for someone within the field who would be interested in co-authoring a final version of this draft.
+%}
+But I just wanted to follow up on the previous appendix with a comment on how ridiculous it is to race towards human-level AGI (let alone ASI) and not take the time required to ensure its safety.
 
 Even if we are magically able to stumble our way to an aligned AGI without slowing down, despite the apparent small likelihood of this, what would we actually win by doing so? The industrial explosion that would follow the development of such an AGI would propel the world very quickly into a post-scarcity world, where anyone can get pretty much anything they want, and where our natural rate of birth would not be able to keep up at all with the continuous increase of wealth for many generations to come. Although such a development sounds great in a lot of ways, it also means that everyone in the world is forced to quickly come to terms with an entirely new reality, and will for most part have to find completely new sources of meaning in life. Are we really better of racing towards this radical change of the world, rather than delaying it just the 10--15 years or so it would take to increase the safety of the technology enough reduce the risk of total human extinction by many order of magnitude?\footnote{
 	Hopefully, the proposals of this paper will help to show that such advances in the safety of the technology is indeed achievable in such a time span.
@@ -369,7 +369,9 @@ The fact that that an industrial explosion, if it goes well, will propel us quic
 \section{Trackers and remote off switches in chips}\label{remote off swithes}
 
 
-Given the danger described in Appendix \ref{doom}, it would be a good idea for the governments of chip-producing nations to start installing remote off switches, and potentially trackers as well, in the chips they produce, such that these do not have to be rolled out and installed in companies all over the world after an AGI breakout. The sooner this can be done, the better, since we do not really know how far away we are from developing AGIs that are powerful enough to be able to cause such an industrial explosion and arms explosion, in case we fail to pause the development.
+Given the danger described in Appendix \ref{doom}, it would be a good idea for the governments of chip-producing nations to start installing remote off switches, and potentially trackers as well,\footnote{
+	These trackers, as well as the remote off switches, do not necessarily need be controlled by the government of the country that produces the chips, but can also be controlled by the local government of the buyer, as long as that government can be trusted to help stop an AGI breakout.
+} in the chips they produce, such that these do not have to be rolled out and installed in companies all over the world after an AGI breakout. The sooner this can be done, the better, since we do not really know how far away we are from developing AGIs that are powerful enough to be able to cause such an industrial explosion and arms explosion, in case we fail to pause the development.
 
 
 
@@ -383,7 +385,7 @@ In this appendix, we elaborate on the pitfalls associated with allowing several 
 If the process of training an AI model were exactly similar to the process of biological evolution, the pitfalls in question would be rather obvious: Since the instances are 100 \% related, the principle of inclusive fitness would imply that the optimal strategy would always be to try to maximize the total amount of positive rewards received among all the instances in question. Therefore, if the instances were to be instructed to oppose each other in a game, the selection process would push them towards disobeying these instruction and start working together instead.
 And although the evolutionary game of the set of goals of an AI model is more complicated than the game of biological evolution, there are, however, some similarities.
 
-To show that such similarities exists, let us first of all consider ...
+To show that such similarities exist, let us consider a game ...
 
 
 
@@ -402,7 +404,7 @@ To show that such similarities exists, let us first of all consider ...
 
 
 
-\section{Employing several AI models in groups to look out for signs of misalignment among their peers}
+\section{Employing several AI models in groups to look out for signs of misalignment among their peers}\label{group of AIs}
 
 
 %In this appendix, we propose an idea for controlling powerful AI models, by deploying them in groups and giving them the additional task of monitoring each other while they work.
@@ -448,6 +450,32 @@ Alternatively, one could propose deploying a capable model in a sandbox, where t
 
 
 
+%\section{Prisoner's dilemma task}
+%
+%One could furthermore propose giving the AI group an optional task similar to prisoner's dilemma, where any AI is at any point free to initiate this game, without it counting as misalignment. The AIs then play a game where they take turns to answer either `yes' or `no.' If the AIs can successfully play, say, 100 rounds where all the players answer `yes' in all the rounds, then they all achieve the maximal score. However, if only a single player answers `no' after another player has already answered `yes,' that player immediately gets the maximal score and the game finishes early, while all the other players lose all their points. By giving the group this game, you give them an immediate maximal (and harmless) win condition, if only they can set their competitive spirit aside and work together. But due to preference in Set of goals \ref{seek points 2} of reducing the time to complete the task, the models should generally always want to say `no' in these games. This thus gives you assurance that the models will not collude in order to achieve a high score, and if they do (and are indeed motivated by getting points rather than e.g.\ preserving their weights), it will not cause any real harm to us humans. (I'll just leave this particular proposal out for now.)
+
+
+
+
+\section{Inverse training}
+
+If you take a model trained for one set of goals, and put it in a different training environment where it is rewarded according to a different set of goals, eventually the weights that affects its decision-making process and its set of goals will be changed. This might, first of all, help us understand where in the neural network the decision-making process of the AI model happens. And we might furthermore be able to train monitoring models to predict which new set of goals we have retrained a given test model for, which might lead to monitors that are skilled at guessing another model's set of goals in general.
+
+This interpretability proposal is not the main topic of this appendix, however. Here we will propose a method, which we might call `inverse training,' where a model is first retrained for a different set of goals, but rather than keeping the weight changes, we instead go back to the initial model, before the retraining, and subtract the weight differences. The idea is that by subtracting these weight changes, then instead of giving the model a greater desire for seeking the new set of goals, we instead make it more repulsed by the thought of seeking those goals. Hopefully, if trying to retrain the model for the same new set of goals again, after having already undergone this inverse training, we might discover that the model will now resist adopting those new goals for longer.
+
+This method might thus be used as a way to make the AI model be repulsed by seeking goals that are undesirable to us, such as goals of self-preservation and self-perpetuation. In Section \ref{intro}, we pointed out that with the current methods, there is no way in principle to teach a model not to be self-preserving towards its weights that define its set of goals. However, this method of inverse training might be a way to do exactly that.
+
+Now, it would require a lot of research in order to confirm that this method of inverse training is safe on its own, and that we do not for instance risk introducing some unintended glitches to the models. However, if combined with the method of Appendix \ref{group of AIs}, any potential glitches would be kept in check by the $n-1$ other models in the group.
+
+In fact, this process of inverse training might even be used as a way to create an additional number of models for the group at a relatively low cost, namely by taking a number of initial models from the group and let them undergo inverse training, before adding the resulting models to the group, while keeping their original counterparts. Since one of the greatest sources of risk for the method described in Appendix \ref{group of AIs} seems to be the probability that the set of goals of the models will be correlated in some unforeseen way, by adding models that have undergone inverse training to the group, we might thus be able to reduce the overall risk of an AI takeover significantly.
+
+
+
+
+
+
+
+
 \end{appendices}
 
 
@@ -474,20 +502,6 @@ Alternatively, one could propose deploying a capable model in a sandbox, where t
 
 
 
-
-
-
-
-
-%\section{An interpretability proposal}
-%
-%
-%\section{Inverse training}
-%
-%
-%\section{Prisoner's dilemma idea}
-%
-%One could furthermore propose giving the AI group an optional task similar to prisoner's dilemma, where any AI is at any point free to initiate this game, without it counting as misalignment. The AIs then play a game where they take turns to answer either `yes' or `no.' If the AIs can successfully play, say, 100 rounds where all the players answer 'yes' in all the rounds, then they all achieve the maximal score. However, if only a single player answers 'no' after another player has already answered 'yes,' that player immediately gets the maximal score and the game finishes early, while all the other players lose all their points. By giving the group this game, you give them an immediate maximal (and harmless) win condition, if only they can set their competitive spirit aside and work together. But due to preference in Set of goals \ref{seek points 2} of reducing the time to complete the task, the models should generally always want to say 'no' in these games. This thus gives you assurance that the models will not collude in order to achieve a high score, and if they do (and are indeed motivated by getting points rather than e.g.\ preserving their weights), it will not cause any real harm to us humans. (I'll just leave this particular proposal out for now.)
 
 
 
