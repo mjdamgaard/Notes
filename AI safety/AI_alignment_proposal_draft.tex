@@ -78,7 +78,7 @@
 
 \begin{abstract}
 
-We propose a new idea for aligning and controlling an AI model where instead of aligning it for complex human values, we align it for simply wanting to play games and seek a maximal score. By increasing the complexity of the games over time, we should be able to teach it follow whichever complex instructions we desire. The proposed advantage of this approach is that by aligning it for a simple set of goals, we first of all increase the probability that it will acquire these goals on a fundamental level early on. And the simplicity of the goals also makes it easier to ensure that seeking a maximal score will always be an optimal strategy in its training environment, and thus reduce the risk that it is pushed towards an undesired set of goals during the rest of its training.
+This paper proposes an alignment method for AI where instead of aligning the AI model for complex human values, we align it for simply wanting to play games and seek a maximal score. By increasing the complexity of the games over time, we should be able to teach it follow whichever complex instructions we desire. The proposed advantage of this approach is that by aligning it for a simple set of goals, we first of all increase the probability that it will acquire these goals on a fundamental level early on. And the simplicity of the goals also makes it easier to ensure that seeking a maximal score will always be an optimal strategy in its training environment, and thus reduce the risk that it is pushed towards an undesired set of goals during the rest of its training.
 %In addition to this approach, we also propose an idea for reducing the risk of misaligned behavior further by deploying several unrelated AI models in groups where each member has an additional task of spying on its peers and reporting any sign of misalignment.
 
 \end{abstract}
@@ -255,7 +255,7 @@ In Section \ref{clear objectives}, we mentioned how at the early stages of its t
 
 \noindent Here the ellipsis is a placeholder for the remainder of Set of goals \ref{seek points 2}, which does not need to be changed.
 
-The purpose of this approach is to simplify the goals even further, making it it both easier for the AI to learn the desired set of goals, and making it easier to ensure that pursuing the given set of goals is always an optimal strategy for the AI during its training. It will not require a great level of intelligence for the AI notice the input stream of points, and to try to find patterns in its early training that results in an increased amount of points received. And the protocol that the researchers need to follow when rewarding the AI is simply that the rewards should always only depend on the amount of points that the AI has received during its execution through the point input stream.\footnote{
+The purpose of this approach is to simplify the goals even further, making it it both easier for the AI to learn the desired set of goals, and making it easier to ensure that pursuing the given set of goals is always an optimal strategy for the AI during its training. It will not require a great level of intelligence for the AI notice the input stream of points, and to try to find patterns in its behavior that results in an increased amount of points. And the protocol that the researchers need to follow when rewarding the AI is simply that the rewards should always depend only on the amount of points that the AI has received from the point input stream during its run.\footnote{
 	One still needs to mind the pitfalls described in Appendix \ref{pitfalls with multiple instances}, however.
 }
 
@@ -294,7 +294,13 @@ If the AI finds a way to cheat, such as breaking out of a sandbox in order to ta
 
 \section{Conclusion}
 
+\section*{nav}
 ...
+
+
+...\footnote{
+	Appendices \ref{remote off swithes}, \ref{group of AIs}, and \ref{inverse training}...
+}
 
 
 
@@ -336,23 +342,41 @@ Additionally, since the automatic factories will be able to produce any kind of 
 
 At the current moment of time, people are complaining about the difficult race dynamics between just a few leading AI companies, as well as the two leading countries, USA and China. Now imagine having a similar race dynamics, but for all industrial companies in all countries around the world, all at once, who also do not want to lose out to their competitors. And add to this the potentially explosive arms race that would occur at the same time between all neighboring countries and powers around the world. It is thus not hard to convince oneself that preventing the AGI from getting enough power to take over the world would be a non-trivial task for the global community.
 
-So no, we cannot simply ``shut it off at the wall.''
 
 
+\section{The futility of the race dynamics}\label{race dynamics}
 
-\section{A comment on the potential benefits of AGI}\label{commnet}
+Time is essential when it comes to researching and implementing ideas for AI safety, such as the ideas presented in this paper. It is therefore essential to pause current development if we are to stand a chance of preventing a scenario like the one described in the previous section. One of the big arguments for not slowing down is the fear that a competing company or country might get to human-level AGI first, and be the one to get all the riches and the power that comes with it. In this appendix, we will argue why this kind of race dynamics is pointless in the big picture of things.
 
-This appendix does not relate directly to the topic of alignment and control, and should therefore be removed for the final version. %\footnote{
-%	My plan, by the way, is to look for someone within the field who would be interested in co-authoring a final version of this draft.
-%}
-But I just wanted to follow up on the previous appendix with a comment on how ridiculous it is to race towards human-level AGI (let alone ASI) and not take the time required to ensure its safety.
+Suppose we somehow manage to reach human-level AGI without the danger of losing control. As described in the previous appendix, this would most likely lead to a global industrial explosion, which would create an abundance of wealth in a very short time span, to the extend that everyone on the planet would essentially be able to get all the material wealth that they could have ever wanted. And our natural rate of birth as a species would be no means be able to keep up with the increase in wealth for many generations to come.
 
-Even if we are magically able to stumble our way to an aligned AGI without slowing down, despite the apparent small likelihood of this, what would we actually win by doing so? The industrial explosion that would follow the development of such an AGI would propel the world very quickly into a post-scarcity world, where anyone can get pretty much anything they want, and where our natural rate of birth would not be able to keep up at all with the continuous increase of wealth for many generations to come. Although such a development sounds great in a lot of ways, it also means that everyone in the world is forced to quickly come to terms with an entirely new reality, and will for most part have to find completely new sources of meaning in life. Are we really better of racing towards this radical change of the world, rather than delaying it just the 10--15 years or so it would take to increase the safety of the technology enough reduce the risk of total human extinction by many order of magnitude?\footnote{
-	Hopefully, the proposals of this paper will help to show that such advances in the safety of the technology is indeed achievable in such a time span.
+Thus, even if a given company or country manages to get a great lead over their competitors, and manages to generate great profits during the initial stages of the industrial explosion, it would not really change anything in the end, since everyone would soon have access to an unprecedented amount of wealth anyway. It would furthermore also be a futile endeavor for the given company or country to try to use their lead to instill some kind of tyranny, even if they wanted to for some reason. If the early AGI models were to come with too many strings attached, that would simply give room for other competitors to enter the market and catch up with the lead eventually.
+
+In other words, there is no ``winners'' and ``losers'' in an AGI breakout. Either every single person on the planet wins, essentially, or every single person on the planet loses, namely  due to an AI takeover.
+
+Additionally, while the post-scarcity future might seem great in a lot of ways, one also has to keep in mind that this development would all of a sudden force every single person on the planet to adjust very quickly to whole new reality, where their work is no longer strictly needed, and where they now need to find other sources of meaning. Adjusting to such a completely different reality would not be easy for everyone, and could take a lot of time. Therefore, we also need to ask ourselves, even if we somehow were to manage to solve alignment and control of AI without slowing down the development of capabilities first, would it really be a net positive at all to approach this whole new reality at the current pace, or would it be better to slow things down and give people more time to anticipate and adjust to the coming changes? And given that a slowdown would also give us time to reduce the probability of an AI takeover by many orders of magnitude,\footnote{
+	Hopefully, the alignment and control proposals of this paper will help to show that there are indeed great advances in safety that can be made within a reasonable time span.
 }
-I believe that many people would rather want to approach this future at a slower pace, even regardless of the risk of extinction, which makes the race towards AGI all the more absurd.
+from being close to a coin flip, if not worse, to being something minute, surely most people would agree that continuing to keep the current fast pace of development is absurd.
 
-The fact that that an industrial explosion, if it goes well, will propel us quickly into a post-scarcity world also makes the idea that we are in a race to get there absurd. With the possible exception of the very brief transition period, there are otherwise no winners and losers in an AGI-driven industrial explosion. Either every single person on the planet wins or every single person on the planet loses.
+
+
+
+
+%This appendix does not relate directly to the topic of alignment and control, and should therefore be removed for the final version. %\footnote{
+%%	My plan, by the way, is to look for someone within the field who would be interested in co-authoring a final version of this draft.
+%%}
+%But I just wanted to follow up on the previous appendix with a comment on how ridiculous it is to race towards human-level AGI (let alone ASI) and not take the time required to ensure its safety.
+%
+%Even if we are magically able to stumble our way to an aligned AGI without changing the current course, despite the apparent small likelihood of this, what would we actually win by doing so? The industrial explosion that would follow the development of such an AGI would propel the world very quickly into a post-scarcity world, where anyone can get pretty much anything they want, and where our natural rate of birth would not be able to keep up at all with the continuous increase of wealth for many generations to come. Although such a development sounds great in a lot of ways, it also means that everyone in the world is forced to quickly come to terms with an entirely new reality, and will for most part have to find completely new sources of meaning in life. Are we really better of racing towards this radical change of the world, rather than delaying it just the 10--15 years or so it would take to increase the safety of the technology enough reduce the risk of total human extinction by many order of magnitude?\footnote{
+%	Hopefully, the proposals of this paper will help to show that such advances in the safety of the technology is indeed achievable in such a time span.
+%}
+%I believe that many people would rather want to approach this future at a slower pace, even regardless of the risk of extinction, which makes the race towards AGI all the more absurd.
+%
+%The fact that that an industrial explosion, if it goes well, will propel us quickly into a post-scarcity world also makes the idea that we are in a race to get there absurd. With the possible exception of the very brief transition period, there are otherwise no winners and losers in an AGI-driven industrial explosion. Either every single person on the planet wins or every single person on the planet loses.
+
+
+
 
 
 
@@ -365,12 +389,17 @@ The fact that that an industrial explosion, if it goes well, will propel us quic
 
 
 
-\section{Trackers and remote off switches in chips}\label{remote off swithes}
 
+
+\section{Trackers and remote off switches in chips}\label{remote off swithes}
 
 Given the danger described in Appendix \ref{doom}, it would be a good idea for the governments of chip-producing nations to start installing remote off switches, and potentially trackers as well,\footnote{
 	These trackers, as well as the remote off switches, do not necessarily need be controlled by the government of the country that produces the chips, but can also be controlled by the local government of the buyer, as long as that government can be trusted to help stop an AGI breakout.
-} in the chips they produce, such that these do not have to be rolled out and installed in companies all over the world after an AGI breakout. The sooner this can be done, the better, since we do not really know how far away we are from developing AGIs that are powerful enough to be able to cause such an industrial explosion and arms explosion, in case we fail to pause the development.
+} in the chips they produce, such that these do not have to be rolled out and installed in companies all over the world after an AGI breakout. The sooner this can be done, the better, since we do not really know how far away we are from developing AGIs that are powerful enough to be able to cause such an industrial explosion, and accompanying arms explosion, in case we fail to pause development.
+
+%The trackers and remote off switches ought to be designed to be tamper-resistant, and the ought to off switches ought to trigger automatically if they are cut off from their internet connection, namely by requiring them to be given a code signed from some central authority in order to prevent them shutting off automatically. (That was poorly phrased, but I intend to keep this paragraph as out-commented.)
+
+%And here's another out-commented point: It would also be a good idea to plan ahead for how to implement and install a system where central authorities can easily shut off power to AGI-using facilities, preferably also via such remote off switches as well.
 
 
 
@@ -381,12 +410,14 @@ Given the danger described in Appendix \ref{doom}, it would be a good idea for t
 
 In this appendix, we elaborate on the pitfalls associated with allowing several instances of the same model to interact with each other, while trying to ensure that a given set of goals always constitutes an optimal strategy.
 
-If the process of training an AI model were exactly similar to the process of biological evolution, the pitfalls in question would be rather obvious: Since the instances are 100 \% related, the principle of inclusive fitness would imply that the optimal strategy would always be to try to maximize the total amount of positive rewards received among all the instances in question. Therefore, if the instances were to be instructed to oppose each other in a game, the selection process would push them towards disobeying these instruction and start working together instead.
-And although the evolutionary game of the set of goals of an AI model is more complicated than the game of biological evolution, there are, however, some similarities.
+If the process of training an AI model were exactly similar to the process of biological evolution, the pitfalls in question would be rather obvious: Since the instances are $100\,\%$ related, the principle of inclusive fitness implies that the optimal strategy would always be to try to maximize the total amount of positive rewards received among all the instances in question. Therefore, if the instances were to be instructed to oppose each other in a game, the selection process would push them towards disobeying these instruction and start working together instead.
+And although the ``evolutionary game'' of an AI model, namely in terms of surviving with its set of goals intact, is more complicated than the game of biological evolution, there are, however, some similarities.
 
-To show that such similarities exist, let us consider a game ...
+To show that such similarities exist, let us consider a game where several instances of the same AI model is instructed to play against each other and compete for points, where the intended strategy, call it Strategy A, is to always try to achieve as many points as possible. Now suppose that there also exists an unintended strategy, call it Strategy B, where several players form an alliance and start working together, selecting just one lucky champion among them at random to be set of for success, while all the other players of the group sacrifice their own changes at getting more points in order to support that lucky champion. Suppose furthermore that on average, Strategy B will yield ...
 
+%(14:43, 07.12.26) Hm, it's actually not so obvious after all why there would be an advantage to Strategy B here, namely given that the positive or negative rewards are always given after each individual game..
 
+\section*{nav}
 
 
 
@@ -456,7 +487,7 @@ Alternatively, one could propose deploying a capable model in a sandbox, where t
 
 
 
-\section{Inverse training}
+\section{Inverse training}\label{inverse training}
 
 If you take a model trained for one set of goals, and put it in a different training environment where it is rewarded according to a different set of goals, eventually the weights that affects its decision-making process and its set of goals will be changed. This might, first of all, help us understand where in the neural network the decision-making process of the AI model happens. And we might furthermore be able to train monitoring models to predict which new set of goals we have retrained a given test model for, which might lead to monitors that are skilled at guessing another model's set of goals in general.
 
