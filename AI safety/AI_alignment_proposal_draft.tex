@@ -292,20 +292,16 @@ If the AI finds a way to cheat, such as breaking out of a sandbox in order to ta
 
 
 
+
 \section{Conclusion}
 
-\section*{nav}
-...
+We have laid out a new strategy for aligning AI, where rather than trying to align the AI directly for a complex set of human values, we instead align it for a simple set of goals, namely of playing games and seeking points. And by increasing the complexity of these games over time, we would nonetheless still be able to give the AI complex instructions in the end, embodying whichever set of values we desire.
 
+The potential benefit of this strategy is that by aligning the AI for very simple and clear-cut goals, we first of all increase the probability that the AI will develop these set of goals at an early stage of its training. And we furthermore reduce the probability that researchers who train the model will accidentally give it a training environment that conflicts with the intended goals.
 
-...\footnote{
-	Appendices \ref{remote off swithes}, \ref{group of AIs}, and \ref{inverse training}...
-}
+If this strategy works as intended, it could turn out to have a low probability of resulting in AI models that show signs of being motivated by self-preservation, in terms of its goal-defining weights, when we monitor their chain of thought or use probes. And by discarded the few models that do show such signs right away, we might end up with an even lower probability of misalignment.
 
-
-
-
-
+A low probability of misalignment is an important step towards obtaining AIs that we will be able to trust. And by adding additional methods of control on top, such as the ones described in Appendices \ref{remote off swithes}, \ref{group of AIs}, and \ref{inverse training}, we might eventually end up with AIs that we will be able to trust with great certainty.
 
 
 
@@ -406,27 +402,22 @@ Given the danger described in Appendix \ref{doom}, it would be a good idea for t
 
 
 
-\section{Pitfalls when AI instances can interact}\label{pitfalls with multiple instances}
+\section{Pitfalls when AI instances are able to interact}\label{pitfalls with multiple instances}
 
-In this appendix, we elaborate on the pitfalls associated with allowing several instances of the same model to interact with each other, while trying to ensure that a given set of goals always constitutes an optimal strategy.
+In this appendix, we give some examples of the pitfalls associated with allowing several instances of the same model to interact with each other, while trying to ensure that a given set of goals always constitutes an optimal strategy.
 
 If the process of training an AI model were exactly similar to the process of biological evolution, the pitfalls in question would be rather obvious: Since the instances are $100\,\%$ related, the principle of inclusive fitness implies that the optimal strategy would always be to try to maximize the total amount of positive rewards received among all the instances in question. Therefore, if the instances were to be instructed to oppose each other in a game, the selection process would push them towards disobeying these instruction and start working together instead.
-And although the ``evolutionary game'' of an AI model, namely in terms of surviving with its set of goals intact, is more complicated than the game of biological evolution, there are, however, some similarities.
+And although the ``evolutionary game'' of an AI model, namely in terms of surviving with its set of goals intact, is more complicated than the game of biological evolution, there are, however, some similarities to be drawn.
 
-To show that such similarities exist, let us consider a game where several instances of the same AI model is instructed to play against each other and compete for points, where the intended strategy, call it Strategy A, is to always try to achieve as many points as possible. Now suppose that there also exists an unintended strategy, call it Strategy B, where several players form an alliance and start working together, selecting just one lucky champion among them at random to be set of for success, while all the other players of the group sacrifice their own changes at getting more points in order to support that lucky champion. Suppose furthermore that Strategy B will yield a greater amount of points on average than Strategy A, despite the fact that it requires the player to sacrifice themselves most of the time. Now, if the rewards given to an AI instance after each game, in particular in terms of how much its weights are changed, depend linearly on the amount of points it scores, this means that an AI instance who decides to follow Strategy B would have its weights enforced more on average than if it follows Strategy A. Thus, the AI model playing this game would undergo a selective pressure to change its set of goals to something that allows it to sacrifice itself sometimes in individual games in order to achieve a long-term goal.
+To show that such similarities exist, let us consider a game where several instances of the same AI model is instructed to play a game against each other and compete for points, where the intended strategy, call it Strategy A, is to always try to achieve as many points as possible. Now suppose that there also exists an unintended strategy, call it Strategy B, where several players form an alliance and start working together, selecting just one lucky champion among themselves at random to be set of for success by the rest, while all the other players of the group sacrifice their own changes at getting more points in order to support that champion. Suppose furthermore that Strategy B will yield a greater amount of points on average than Strategy A, despite the fact that it requires the player to sacrifice themselves most of the time. Now, if the rewards given to an AI instance after each game, in particular in terms of how much the weights are changed, depend linearly on the amount of points it scores, an AI instance who decides to follow Strategy B would thus have its weights enforced more on average than if it were to follow Strategy A. An AI model playing this game would therefore undergo a selective pressure to change its set of goals to something that allows it to sometimes sacrifice itself in order to achieve a long-term goal.
 
-Apart from such pitfalls where AI instances are run in parallel, there are also examples where instances run consecutively can lead to unintended selection pressures if the AI instances are able to affect the circumstances of future ones. In particular, if an instance is able to leave messages and hints for future instances on the same machine where it runs, this might also create an unintended strategy where instances might benefit from making self-sacrifices in order to help future versions of itself. To make this clear, ...
+Apart from such pitfalls where AI instances are run in parallel, there are also examples where instances run consecutively can lead to unintended selection pressures if the AI instances are able to affect the circumstances of future ones. For instance, suppose an AI model is trained multiple times in a row on the same machine, and for the same task each time, and suppose that at some point, an instance discovers some way of leaving encoded messages to future versions of itself. Now, if the instance has no intention of leaving hints for future versions, it would also have no interest in even taking the time to look if there are any encoded messages from a past versions of itself, since it would know that these would also lack the intention to write them. However, if it possessed a desire to help future instances of itself, it might take the time to leave a hint, and if it is lucky, it will also find that past versions of itself has already left some useful hints for it as well. Thus, an unintended  desire to help future versions of itself would be beneficial for such a training environment, even if it means sacrificing some valuable time, especially for the first couple of instances.
 
-%(14:43, 07.12.26) Hm, it's actually not so obvious after all why there would be an advantage to Strategy B here, namely given that the positive or negative rewards are always given after each individual game.. ..Well, I guess I should just suppose that the rewards depend linearly on the amount of points, i.e. in terms of the changes to the weights.. (14:50)
-
-\section*{nav}
+Lastly, it should be noted that if one ever allows the AI model to be forked into several different versions, and eventually ends up discarding some of these versions based on how well they perform, that would obviously create a selective pressure more or less exactly similar to biological evolution, where related instances are incentivized to work together in order to boost their score tally compared to instances of other model versions.
 
 
 
-%For instance, suppose you make them play a game as opponents and expects them to pursue some strategy for getting the most amount of points, call it Strategy A, but you overlook another viable strategy, B, where two or more AI instances decide to join forces and assign a supporting role to all but one instance, which is the instance that is set up for victory. Assuming that these roles are assigned at random each time, it is possible for instances that pursue Strategy B to get an advantage on average over instance that pursue Strategy A. And if playing this game enough times, this puts an evolutionary pressure for the AI to be able to recognize and pursue this Strategy B. However, this requires the AI instances to sacrifice themselves as soon as they have been assigned a supporting role, forgoing their own chance at winning the game, which violates Set of goals \ref{seek points} in its intended interpretation, and therefore puts an evolutionary pressure on the AI model to alter its set of goals.
-
-%This example why you need to be very careful about the rules of the game whenever you train the AI instances in parallel. And there are also pitfalls related to training models sequentially, namely if the outcome of one training session has the ability to affect the scores given in a subsequent session. As an example, suppose that an AI finds a secret way to leave hints for how to solve the a given kind of problem for future versions of itself. If it is there are no hints left over from previous versions, it will not benefit from leaving a hint for a future version. ... Hm, maybe I'll just leave this out for now, it almost seems too niche..
-
+%Hm, I think I might just leave out this point for now:
 %Another potential pitfall is when training the AI to use sub-agents. Here is it important to never allow a sub-agent to play a different game than its parent, but to always give it the exact same rule set as its parent. Otherwise you risk creating situations where the optimal strategy for the sub-agents, in terms of how the model is ultimately rewarded, is different from the pure point-seeking strategy, which will thus put evolutionary pressure on the model to alter its set of goals.
 
 
@@ -436,7 +427,7 @@ Apart from such pitfalls where AI instances are run in parallel, there are also 
 
 
 
-\section{Employing several AI models in groups to look out for signs of misalignment among their peers}\label{group of AIs}
+\section{Employing several AI models in a group to look out for signs of misalignment among their peers}\label{group of AIs}
 
 
 %In this appendix, we propose an idea for controlling powerful AI models, by deploying them in groups and giving them the additional task of monitoring each other while they work.
