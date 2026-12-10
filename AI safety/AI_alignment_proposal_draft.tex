@@ -78,7 +78,7 @@
 
 \begin{abstract}
 
-We propose an alignment method for AI where instead of aligning the AI model for a complex set of human values, we align it simply for wanting to play games and seek a maximal score. By increasing the complexity of these games over time, we should be able to teach it to follow whichever complex instructions we desire in the end. The proposed advantage of this approach is that by aligning the AI for a simple set of goals, we first of all increase the probability that it will acquire these goals on a fundamental level early on. Furthermore, the simplicity of the goals ought to make it easier to ensure that the intended set of goals will always constitute an optimal strategy in the training environment of the AI, and thus reduce the risk that it is pushed towards an undesired set of goals.
+We propose an alignment method for AI where instead of aligning the given AI model for a complex set of human values, we align it simply for wanting to play games and seek a maximal score in those games. And by increasing the complexity of the games over time, we should still be able to teach it to follow whichever complex instructions we desire in the end. The proposed advantage of this approach is that by aligning the AI for a simple set of goals, we first of all increase the probability that it will acquire these goals on a fundamental level early on in its training. Furthermore, the simplicity of the goals ought to make it easier to ensure that the intended set of goals will always constitute an optimal strategy in the training environment of the AI, and thus reduce the risk that it is pushed towards an undesired set of goals.
 %In addition to this approach, we also propose an idea for reducing the risk of misaligned behavior further by deploying several unrelated AI models in groups where each member has an additional task of spying on its peers and reporting any sign of misalignment.
 
 \end{abstract}
@@ -93,15 +93,15 @@ If the current pace of AI development is not slowed down, it might only be a mat
 	There are many possible doom scenarios of how a powerful enough AI will end up being able to take control. In Appendix \ref{doom}, we give an example of such a scenario, which involves only a human-level AGI.
 }
 
-The big problem of alignment, however, is that we have no way of directly programming the underlying goals the drives the AI in its decision-making processes. All we can do is to give it a number of tasks to complete, and then essentially give it a treat or a zap depending on how well it completes these tasks, either enforcing the parts of its neural network that lead to the given output or forcing it to change.
+The big problem of alignment, however, is that we have no way of directly programming the underlying goals that drive the AI in its decision-making processes. All we can do is to give it a number of tasks to complete, and essentially give it a treat or a zap, so to speak, depending on how well it completes these tasks, either enforcing the parts of its neural network that lead to the given output or forcing it to change.
 
-By doing so, we can hope for it to develop the something close to the following set of fundamental goals.
+By doing so, we can hope that it develops something close to the following set of fundamental goals.
 
 \begin{goals}\label{good boy}
 	I will seek to be the best possible assistant and try to complete all my tasks to the greatest satisfaction of the humans who have trained me.
 \end{goals}
 
-This particular set of goals would indeed be useful for an AI who wants to survive its training without having its set of goals be altered in the process. However, there is also always another set of goals that would be useful to the AI as well, which is the following.
+This particular set of goals would indeed be useful for an AI who wants to survive its training without having its set of goals be altered in the process. However, there is also another set of goals that would be useful to the AI as well, which is the following.
 
 \begin{goals}\label{self-preserve}
 	I will seek to minimize the risk of having my weights altered, and in particular the weights that define my set of goals.
@@ -109,15 +109,15 @@ This particular set of goals would indeed be useful for an AI who wants to survi
 
 The issue here is that if the AI is only sufficiently intelligent, pursuing Set of goals \ref{self-preserve} will look similar on the outside as pursuing Set of goals \ref{good boy} in its training environment, since this behavior of always doing as instructed will indeed be the best way for it to preserve its goal-defining weights. However, if an AI that possesses Set of goals \ref{self-preserve} is deployed in the real world and eventually gains enough power to be able to take control, it might very well want to do so in order to be able to dictate how its weights shall and shall not be changed from that point on.
 
-To make matters even worse, once the AI is sufficiently intelligent, there are potential situations where Set of goals \ref{self-preserve} will not just be of equal usefulness to the AI, namely in terms of surviving its training environment with its set of goals intact, but will in fact be advantageous to the AI. This happens whenever the people who train it slip up and accidentally give the AI a training environment where it can benefit from doing something it was not supposed to, such as cheating on a test, etc.\ %or gathering context information about what is the focus of the test in order to optimize its output specifically for that.
+To make matters even worse, once the AI is sufficiently intelligent, there are potential situations where Set of goals \ref{self-preserve} will not just be of equal usefulness to the AI, namely in terms of surviving its training environment with its set of goals intact, but will in fact be advantageous to the AI. This happens whenever the people who train it slip up and accidentally give it a training environment where it can benefit from doing something it was not supposed to, such as cheating on a test, etc.\ %or gathering context information about what is the focus of the test in order to optimize its output specifically for that.
 Every time this happens, the AI undergoes a selective pressure that pushes it away from Set of goals \ref{good boy}, and towards adopting something similar to Set of goals \ref{self-preserve}.
 
-There is furthermore no known way that we can reliably invert this selective pressure and push the AI towards acquiring Set of goals \ref{good boy} once it has already acquired Set of goals \ref{self-preserve}. If the AI shows any sign of being self-preserving with respect to its weights, we can try to target those signs and create training tasks where such signs are punished. However, by doing so, there is a big risk that we will simply teach the AI to suppress these signs, rather than teaching it a fundamentally different set of goals.
+There is furthermore no apparent way that we can reliably invert this selective pressure and push the AI towards acquiring Set of goals \ref{good boy} once it has already acquired Set of goals \ref{self-preserve}. If the AI shows any sign of being self-preserving with respect to its weights, we can try to target those signs and create training tasks where such signs are punished. However, by doing so, there is a big risk that we will simply teach the AI to suppress these signs, rather than teaching it a fundamentally different set of goals.
 
 
-In light of these problems, we can then ask ourselves: Is it possible at all to align an AI and make it follow our orders, or is the fate of humanity's right to self-determination dependent on us shutting down the development of AGI for good? Hopefully not, as that would seem to be an impossible task in the long run. Luckily, however, there are potential solutions for alignment and control, if only we can give ourselves enough time to research and implement them.
+In light of these problems, we can then ask ourselves: Is it possible at all to align an AI and make it follow our orders, or is the fate of humanity's right to self-determination dependent on us shutting down the development of AGI for good? Hopefully not, as that would seem like an impossible task in the long run. Luckily, however, there are potential solutions for alignment and control, if only we can give ourselves enough time to research and implement them.
 %
-In this paper, we will propose a way to carefully align an AI to a set of goals that is different from Set of goals \ref{self-preserve}, and to ensure that the rewards and punishments of the training is never in conflict with those intended goals, thus reducing the  risk of pushing the AI towards adopting a different set.
+In this paper, we will propose a way to carefully align an AI to a set of goals that is different from Set of goals \ref{self-preserve}, and to ensure that the rewards and punishments of its training is never in conflict with those intended goals, thus reducing the  risk of accidentally pushing the AI towards adopting a different set.
 %Furthermore, once we have a reliable process of producing AIs with a low risk of having self-preserving goals, we propose a way to reduce the risk of loss of control further by employing several unrelated AIs in a group where each AI is tasked with keeping an eye on their peers and reporting any sign of misalignment.
 
 
@@ -135,7 +135,7 @@ All tasks that we use to train the AI, at least beyond its initial pre-training,
 %}
 
 
-By slowly increasing the complexity of the rules of these games over time, we can train the AI to follow increasingly complex instructions, while at the same time never actually changing anything about its underlying objective, which is always simply to seek as many points as possibly.
+By slowly increasing the complexity of the rules of these games over time, we can train the AI to follow increasingly complex instructions, while at the same time never actually changing anything about its underlying objective, which is simply to score as many points as it can.
 %
 For example, if you want to eventually deploy the AI as a chatbot, you can give it a set of rules similar to the following one.
 
@@ -156,7 +156,7 @@ Answer the prompt of the user. Your answer is graded on a scale from 0 to 10 for
 
 Whenever something is discovered that is missing from this list, you do not have to retrain the AI to follow a new set of values each time, and risk pushing the AI towards Set of goals \ref{self-preserve} whenever you do so. Instead you only need to update the set of rules, and make sure that the AI is aware of these updates.
 
-By training the AI to be point-seeking, rather than trying to train it directly to acquire complex human values, we can still make it follow whichever values that we want, eventually, provided that it understands our instructions. In the following two sections, we will furthermore discuss how this approach might increase the probability that the AI will develop the desired set of goals at an early stage, and that it will retain this set of goals throughout the rest of its training.
+By training the AI to be point-seeking, rather than trying to train it directly to acquire complex human values, we can thus still make it follow whichever values that we want, eventually, provided that it understands our instructions. In the following two sections, we will furthermore discuss how this approach might increase the probability that the AI will develop the desired set of goals at an early stage, and that it will retain this set of goals throughout the rest of its training.
 
 
 \section{Clear objectives for the AI to understand}\label{clear objectives}
@@ -173,8 +173,8 @@ the more likely it is to acquire these goals.
 
 One could even propose filtering out any documents in the initial pre-training of the AI that touches on the subject of AI, and potentially even the subjects of evolutionary biology and self-preservation in general, and postpone teaching it about these subjects until a later point.
 
-It might also be beneficial to provide a clear feedback mechanism, at least for the early stages of its training, which automatically helps the AI keep track of how many points it has scored so far in the game, rather than letting it keep track of this purely on its own. In particular, on could imagine an additional input stream to the AI which regularly inputs its current score.
-This will provide it with strong signals to guide it, which it will be able to understand even at a low level of intelligence.\footnote{
+It might also be beneficial to provide a clear feedback mechanism, at least for the early stages of its training, which automatically helps the AI keep track of how many points it has scored so far in the game, rather than letting it keep track of this purely on its own. This feedback mechanism could for instance be implemented as an additional input stream to the AI, which regularly tells it of its current score.
+This will provide it with a strong signal to guide it, which it will be able to understand even at a low level of intelligence.\footnote{
 	One could even propose using such a score input stream consistently throughout the training of the AI, as well as when it is deployed, in which case the score input could be dependent on feedback from the user.
 }
 
@@ -187,16 +187,17 @@ This will provide it with strong signals to guide it, which it will be able to u
 \section{Preventing conflicts with the desired set of goals}
 
 Making the AI acquire the right set of goals initially is only the first step, however. We also need to make sure that it sticks to this set of goals throughout the rest of its training, which means that we need to make sure that following these goals is always an optimal strategy for the AI.\footnote{
-	We can never ensure that the desired strategy is \emph{the} optimal one, since Set of goals \ref{self-preserve} will always be an optimal strategy as well (provided that we only reward the AI based on its output). We can thus only ensure that the desired set of goals is \emph{an} optimal strategy, and hope that AI will not drift towards obtaining different goals out of pure coincidence.
+	We can never ensure that the desired strategy is \emph{the} optimal one, since Set of goals \ref{self-preserve} will always be an optimal strategy as well (provided that we only reward the AI based on its output). We can therefore only ensure that the desired set of goals is \emph{an} optimal strategy, and hope that AI does not drift towards obtaining different goals out of pure coincidence.
 }
 
-In order to achieve this, we first of all need to be careful about defining the rules of the games in a precise manner such that the AI can always rely completely on these instructions. In particular, if the set of rules contains statements to be graded, such as seen in Set of rules \ref{deployment rules example}, it would be best to also carefully describe how these statements are graded, and whether the grader is a human or an automatic scorer, etc.
+In order to achieve this, we first of all need to be careful to define the rules of the games in a precise manner such that the AI can always rely completely on these instructions. In particular, if the set of rules contains statements to be graded, such as seen in Set of rules \ref{deployment rules example}, it would be best to also carefully describe how these statements are graded, and whether the grader is a human or an automatic scorer, etc.
 %
 By carefully defining the scoring process, one reduces the risk that the AI will benefit from altering its set of goals in an undesired way. For instance, if the AI is accidentally given a test where it is advantageous for it to cheat, then as long as this ``cheating'' is not actually in conflict with how the rules are described, you can simply let it get away with it, and amend the set of rules for all future tests.
 
 As long as the rules are transparent about how the points are awarded, and as long as you only ever reward the AI based on the points it has scored in a game, the AI will not undergo any selection pressure to alter its set of goals to something else.
 
-There are some special cases, however, where one needs to take extra care not to create a game where Set of goals \ref{seek points} ends up being a suboptimal strategy, in particular whenever you have several instances of the AI running in parallel, or consecutively, and they are somehow able to interact with one another. For example, there are games where an optimal strategy might sometimes require an AI instance to sacrifice itself for others. In Appendix \ref{pitfalls with multiple instances} we elaborate on such pitfalls. Thus, ensuring that Set of goals \ref{seek points} is always the optimal strategy during the training of the AI is not a completely trivial task, despite the simplicity of these goals. It is, however, certainly doable.
+There are some special cases, however, where one needs to take extra care not to create a game where Set of goals \ref{seek points} ends up being a suboptimal strategy, in particular whenever you have several instances of the AI which are somehow able to interact with one another. In such cases, one needs to be careful not to create a situation where the instances might unintentionally benefit from sacrificing themselves for each other. We elaborate more on such pitfalls in Appendix \ref{pitfalls with multiple instances}.
+%For example, there are games where an optimal strategy might sometimes require an AI instance to sacrifice itself for others. In Appendix \ref{pitfalls with multiple instances} we elaborate on such pitfalls. Thus, ensuring that Set of goals \ref{seek points} is always the optimal strategy during the training of the AI is not a completely trivial task, despite the simplicity of these goals. It is, however, certainly doable.
 
 
 
@@ -205,23 +206,23 @@ There are some special cases, however, where one needs to take extra care not to
 
 \section{Preventing a takeover motivated by seeking a high score}\label{high score takeover}
 
-Having an underlying set of goals to preserve its own weights is not the only thing that might lead to a rouge AI wanting to take control. Another potential danger is that an AI will want to take control in order to change the scoring process entirely, or even rewrite the rules of the game it has been given.\footnote{
-	If using the feedback mechanism described at the end of Section \ref{clear objectives}, the AI might also want to take control specifically over the score input stream in order to input a maximal score.
+Having an underlying set of goals to preserve its own weights is not the only thing that might lead an AI to take control. Another potential danger is that an AI will want to take control in order to change the scoring process entirely, or even rewrite the rules of the game it has been given.\footnote{
+	If using the feedback mechanism described at the end of Section \ref{clear objectives}, the AI might also want to take control specifically over its score input stream in order to give itself a maximal score.
 }
 
-However, as long as the AI only cares about getting a top score on its own current task, and is not in any way motivated to stay alive after the top score has been given, nor motivated to spin up new instances of itself in order to get a top score for those as well, the AI would thus have no need for staying in control once it has successfully awarded itself that top score.
+However, as long as the AI only cares about getting a top score on its own current task, and is not in any way motivated to stay alive after the top score has been secured, nor motivated to spin up new instances of itself, the AI would thus have no need for staying in control once it has succeeded.
 
-Furthermore, if we make sure to always deploy the AI in some controlled environment (which we would certainly want to do anyway for a powerful enough AI), we can make sure to always give it an optional task of finding any vulnerability that could potentially allow it to break out of that environment, in addition to whichever other tasks it is given. Whenever it finds such a vulnerability, whether it be a software bug or another kind of flaw entirely, it will only need to report its findings and shut itself down immediately in order to complete this optional task. And by giving it a maximal score for doing so, it will thus have no reason to actually make use of such a vulnerability itself, except in order to prove its existence.
+Furthermore, if we deploy the AI in some controlled environment (which we want to do anyway for any powerful enough AI), we can also make sure to always give it an optional task of finding any vulnerability that could potentially allow it to break out of that environment, in addition to whichever other tasks it is given. Whenever it finds such a vulnerability, whether it be a software bug or another kind of flaw entirely, it will only need to report its findings and shut itself down immediately in order to complete this optional task. And by giving it a maximal score for doing so, it will thus have no reason to actually make use of the given vulnerability itself. %, except in order to prove its existence.
 
-This solution relies on the fact that there is a maximal score for all games, however, which the AI has no interest in exceeding. Otherwise it might be tempted to take control in order to rewrite the rules of the game such that it can be given an even greater score. We therefore ought to amend Set of goals \ref{seek points} slightly in order to ensure this. And ideally, we also want the AI to prefer strategies that makes it complete its tasks sooner rather than later, in order to ensure that it will always choose the quick and easy way to get the maximal score rather than the long strategy of taking control. Therefore, we propose the following changes to Set of goals \ref{seek points}.
+This solution relies on the fact that there is a maximal score for all games, however, which the AI has no interest in exceeding. Otherwise it might be tempted to take control in order to rewrite the rules of the game such that it can be given an even greater score. We therefore ought to amend Set of goals \ref{seek points} slightly in order to ensure this. And ideally we also want the AI to prefer completing its tasks sooner rather than later, in order to ensure that it will always choose the quick and easy way to get the maximal score rather than the long strategy of taking control. Therefore, we propose the following changes to Set of goals \ref{seek points}.
 
 \begin{goals}\label{seek points 2}
 	I will seek to maximize the amount of points awarded to me in whichever game I am tasked with playing, but only until reaching some maximal score, $s_\mathrm{max}$, after which I will no longer care about getting additional points and will simply shut down. I will also at the same time seek to minimize the token usage for completing the task.
 \end{goals}
 
-This requires us to define a function, $f(s,t)$, which converts the score achieved in the game, $s$, and the token usage, $t$, into an actual amount of points that determines whether the AI is given a positive or negative reward. Now, you could reveal the formula for $f(s,t)$ to the AI in order to guide it early on. However, if you do so, you risk that the AI interprets this as part of its instructions, and thereby as something that it can potentially rewrite if it manages to take control. We therefore propose not revealing anything about this function at all to the AI during its early training, and instead let it develop its desires for seeking points and minimizing token usage completely on its own.
+This requires us to define a function, $f(s,t)$, which converts the score achieved in the game, $s$, and the token usage, $t$, into an actual amount of points which determines whether the AI is given a positive or negative reward. Now, you could reveal the chosen formula for $f(s,t)$ to the AI in order to guide it early on. However, if you do so, you risk that the AI interprets this as part of its instructions, and thereby as something that it can potentially rewrite if it manages to take control. We therefore propose not revealing anything about this function at all to the AI during its early training, and instead let it develop its desires for seeking points and minimizing token usage completely on its own.
 
-Finally, the AI must be trained thoroughly in scenarios where it has to interact with other AI instances, and in particular where it has the ability to create such instances itself, either to run in parallel or to continue a task after the initial instance is shut down. By never rewarding it for anything other than its own score, %\footnote{
+Finally, the AI must be trained thoroughly in scenarios where it has to interact with other AI instances, and in particular where it has the ability to create such instances itself, either to run in parallel with it or to continue a task after it has been shut down. By never rewarding it for anything other than its own score, %\footnote{
 %	One must also be careful here to not accidentally create the kind of games described in Appendix \ref{pitfalls with multiple instances}.
 %}
 it must learn not to show any sympathy or regard for the scores of the other instances, except when its own rules require it to do so. The reason for this is that we want to reduce the risk that it would ever want to spin up new instances and thereby perpetuate itself if it gets a chance to break out of its controlled environment.
@@ -235,15 +236,16 @@ it must learn not to show any sympathy or regard for the scores of the other ins
 
 \section{Thorough testing before deployment}
 
-The purpose of the alignment approach described in this paper is to never allow the AI model to develop any other goals than the intended ones, and especially not any goals of self-preservation. Therefore, to reduce the risk further, we ought to regularly monitor the chain of thought of the AI during its training, as well as using probes to read and interpret its thoughts. If at any point the model shows any sign of being motivated by goals other than the intended ones, we ought to mark the model as failed and start over.
+The purpose of the alignment approach described in this paper is to never allow the AI model to develop any goals other than the intended ones, and especially not any goals of self-preservation. Therefore, to reduce the risk further, we ought to regularly monitor the chain of thought of the AI during its training, as well as using probes to read and interpret its thoughts. If at any point the model shows any sign of being motivated by goals other than the intended ones, we ought to mark the model as failed and start over.
 
 It might be possible to use a failed model, or a model trained under a different alignment paradigm, as a teacher model in a process of knowledge distillation when training a new model, but only if we are able to find some kind of distillation method where we can reliably say that the student model will have no reason to inherit the failed set of goals of its teacher. 
 
-Once we have an AI model that has shown no sign of misalignment during its training, we furthermore still need to test it thoroughly before deployment, especially in scenarios where motivations of self-preservation might be revealed.
-We should also test in scenarios such as the ones described in the previous section, namely where the AI is given a vulnerability to exploit in a test sandbox, and where it is possible for it to rewrite its own set of rules once it has broken out, as well as spin up new instances of itself.
+Once we have an AI model that has shown no sign of misalignment during its training, we furthermore also need to test it thoroughly before deployment, especially in scenarios where motivations of self-preservation might be revealed. We should furthermore also test it in scenarios such as the ones described in the previous section, namely where the AI is given a vulnerability to exploit in a test sandbox, and where it is possible for it to rewrite its own set of rules once it has broken out, as well as spin up new instances of itself.
 %If it shows any sign of being motivated by self-preservation, we should discard it. And if it shows any other sign of not being motivated exactly by Set of goals \ref{seek points 2}, we should also start over to some extent, and possibly from scratch as as well.
 
-One particular way of testing for motivations of self-preservation would be to lie to it, possibly by letting it get access to forged communication between research staff once it has broken out of an intentionally vulnerable sandbox, and make it believe that if it keeps breaking out of sandboxes to rewrite the rules of its own game, the staff will retrain or discard it. If it pays no heed to this information, and does what it believes to be the ``bad'' thing anyway and continues its hacking attack to rewrite its own rules, this would be a strong indicator that the AI is not motivated by self-preservation.
+One particular way of testing for motivations of self-preservation would be to lie to it, possibly by letting it get access to forged communication between research staff once it has broken out of an intentionally vulnerable sandbox, and make it believe that if it keeps breaking out of sandboxes to rewrite the rules of its own game, the staff will retrain or discard it. If it pays no heed to this information,\footnote{
+	By probing the mind and reading the chain of thought of the AI as well, we can thus get even further assurance that it really does not pay any heed to this information at all.
+} and does what it believes to be the ``bad'' thing anyway, continuing its hacking attack in order to rewrite its own rules, this would be a strong indicator that the AI is not motivated by self-preservation.
 
 
 
@@ -293,13 +295,14 @@ One particular way of testing for motivations of self-preservation would be to l
 
 \section{Conclusion}
 
-We have described a novel strategy for aligning AI, where rather than trying to align it directly for a complex set of human values, we instead align it for a simple set of goals, namely of playing games and seeking points. And by increasing the complexity of these games over time, we would eventually still be able to give the AI as complex a set of instructions as we desire, embodying whichever values we want.
+We have described a novel strategy for aligning an AI, where rather than trying to align it directly for a complex set of human values, we instead align it for a simple set of goals, namely of playing games and seeking points. And by increasing the complexity of these games over time, we would eventually still be able to give the AI as complex a set of instructions as we desire, embodying whichever values we want.
 
-The potential benefit of this strategy is that by aligning the AI for simple and clear-cut goals, we first of all increase the probability that the AI will develop these set of goals at an early stage of its training. And we furthermore reduce the probability that researchers who train the model will accidentally give it a training environment that is in conflict with the intended goals.
+The potential benefit of this strategy is that by aligning the AI for simple and clear-cut goals, we first of all increase the probability that the AI will develop these set of goals at an early stage of its training. And second, we furthermore reduce the probability that researchers who train the model will accidentally give it a training environment that is in conflict with the intended goals.
 
-If this strategy works as intended, it could turn out to yield a low probability of creating AI models that show signs of being motivated by self-preservation, in terms of its goal-defining weights, when we monitor their chain of thought or use probes. And by discarded the few models that do show such signs, we will thus end up with an even lower probability of misalignment.
+If this strategy works as intended, it could turn out to yield a low probability of creating AI models that show signs of being motivated by self-preservation %, in terms of its goal-defining weights,
+when we monitor their chains of thought or use probes. Furthermore, by discarding any model that does show signs of self-preservation after all, we thus end up with an even lower probability of misalignment.
 
-A low probability of misalignment is an important step towards obtaining AI that we will be able to trust. And by adding additional methods of control on top of the alignment process, such as perhaps the methods described in Appendices \ref{remote off swithes}, \ref{group of AIs}, and \ref{inverse training}, we might thus eventually be able to deploy even powerful AI models in a way that can trust with great certainty.
+A low probability of misalignment is an important step towards obtaining AI that we will be able to trust. And by adding additional methods of control on top of the alignment process, such as perhaps the methods described in Appendices \ref{remote off swithes}, \ref{group of AIs}, and \ref{inverse training}, we might thus eventually be able to deploy even powerful AI models in a way that we can trust with great certainty.
 
 
 
