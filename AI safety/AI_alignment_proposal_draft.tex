@@ -372,33 +372,6 @@ from being close to a coin flip, if not worse, to being something minute, surely
 
 
 
-%This appendix does not relate directly to the topic of alignment and control, and should therefore be removed for the final version. %\footnote{
-%%	My plan, by the way, is to look for someone within the field who would be interested in co-authoring a final version of this draft.
-%%}
-%But I just wanted to follow up on the previous appendix with a comment on how ridiculous it is to race towards human-level AGI (let alone ASI) and not take the time required to ensure its safety.
-%
-%Even if we are magically able to stumble our way to an aligned AGI without changing the current course, despite the apparent small likelihood of this, what would we actually win by doing so? The industrial explosion that would follow the development of such an AGI would propel the world very quickly into a post-scarcity world, where anyone can get pretty much anything they want, and where our natural rate of birth would not be able to keep up at all with the continuous increase of wealth for many generations to come. Although such a development sounds great in a lot of ways, it also means that everyone in the world is forced to quickly come to terms with an entirely new reality, and will for most part have to find completely new sources of meaning in life. Are we really better of racing towards this radical change of the world, rather than delaying it just the 10--15 years or so it would take to increase the safety of the technology enough reduce the risk of total human extinction by many order of magnitude?\footnote{
-%	Hopefully, the proposals of this paper will help to show that such advances in the safety of the technology is indeed achievable in such a time span.
-%}
-%I believe that many people would rather want to approach this future at a slower pace, even regardless of the risk of extinction, which makes the race towards AGI all the more absurd.
-%
-%The fact that that an industrial explosion, if it goes well, will propel us quickly into a post-scarcity world also makes the idea that we are in a race to get there absurd. With the possible exception of the very brief transition period, there are otherwise no winners and losers in an AGI-driven industrial explosion. Either every single person on the planet wins or every single person on the planet loses.
-
-
-
-
-
-
-
-%If we get AGI right, we can end up being a great force of good in the galaxy, enriching it with our cultures, histories, love, passion, art, etc., and being deserving of the respect of any advanced civilizations we might eventually bump into. If we get it wrong, on the other hand, we can potentially end up being just the pathetic and careless creators of a selfish and dispassionate\footnote{
-%	The AI chatbots of today might appear to share a lot of similarities with us, but that is because they are being told to mimic us; there is no guarantee that their way of speaking reflects at all what they think and feel on the inside.
-%}
-%swarm of self-replicating AIs, which ends up being nothing but a scourge on the galaxy. %, all because we could not slow down for just a few years.
-
-
-
-
-
 
 \section{Trackers and remote off switches in chips}\label{remote off swithes}
 
@@ -470,7 +443,7 @@ Lastly, it should be noted that if one ever allows the AI model to be forked int
 
 
 
-\section{Employing several AI models in a group to keep them in check}\label{group of AIs}
+\section{Employing several AI models in a group to keep themselves in check}\label{group of AIs}
 
 
 %In this appendix, we propose an idea for controlling powerful AI models, by deploying them in groups and giving them the additional task of monitoring each other while they work.
@@ -512,7 +485,9 @@ Of course, the downside of this proposal is the added cost, not only for trainin
 However, one might hope that we can find a distillation process where we can reliably say that the student model has no reason to inherit the set of goals of its teacher model. If such a method exists, we could potentially distill a model into $n$ different versions of itself at a relatively small cost.
 
 Alternatively, one could propose deploying a capable model in a sandbox, where the input and the context of the model is fully controlled by a group of $n$ smaller models, and where the output of the larger model is very carefully reviewed by the group before it is used in any way that affects the outside world. These $n$ smaller models should furthermore not only be trained to spy on one another within the group, but should be trained to monitor the thoughts of the larger model as well. %, namely by playing similar games of deceit as described above.
-If the larger model has a vanishing success rate of trying to deceive the group of smaller models in the games they play during this part of the training, it would indicate that this method of deployment might be safe in the real world as well.
+If the larger model has a vanishing success rate of trying to deceive the group of smaller models in the games they play during this part of the training, it would indicate that this method of deployment might be safe in the real world as well.\footnote{
+	When training models to catch deceit of another model, it is also important to train the deceiving model at the same time in order to force it to try its best and not hide its abilities. However, after the process, one might revert this model to an earlier stage such that it ``forgets'' the skills and its willingness to deceive the monitoring models afterwards.
+}
 
 
 
@@ -525,21 +500,28 @@ If the larger model has a vanishing success rate of trying to deceive the group 
 
 
 
+\section{Interpretability through retraining}\label{interpretability proposal}
+
+If you take a model trained for one set of goals, and put it in a different training environment where it is rewarded according to a different set of goals, eventually the weights that affects its decision-making process and its set of goals will be changed. This might help us understand where in the neural network the decision-making process of the AI model happens. And we might be able to train monitoring models to predict which new set of goals we have retrained a given test model for, which might lead to monitors that are skilled at guessing another model's set of goals in general.
+
+
 \section{Inverse training}\label{inverse training}
 
-If you take a model trained for one set of goals, and put it in a different training environment where it is rewarded according to a different set of goals, eventually the weights that affects its decision-making process and its set of goals will be changed. This might, first of all, help us understand where in the neural network the decision-making process of the AI model happens. And we might furthermore be able to train monitoring models to predict which new set of goals we have retrained a given test model for, which might lead to monitors that are skilled at guessing another model's set of goals in general.
+In this appendix, we will propose an additional potential method for alignment, which we might call `inverse training.' Here a model is first retrained for a different set of goals, but rather than keeping the accumulated weight changes, we instead go back to the initial model, before the retraining, and subtract the weight differences. In other words, if $\{w_i\}_{i \leq N}$ is the weights of the initial model, and $\{w'_i\}_{i \leq N}$ is the weights of the retrained model, the weights of the resulting (inversely trained) model will be given by $\{2 w_i - w'_i\}_{i \leq N}$.
+%\footnote{
+%	Mathematically speaking, if $\{w_i\}_{i \leq N}$ is the weights of the initial model, and
+%	$\{w'_i\}_{i \leq N}$ is the weights of the retrained model, the weights of the resulting (inversely trained) model will be given by $\{2 w_i - w'_i\}_{i \leq N}$.
+%}
 
-This interpretability proposal is not the main topic of this appendix, however. Here we will propose a method, which we might call `inverse training,' where a model is first retrained for a different set of goals, but rather than keeping the accumulated weight changes, we instead go back to the initial model, before the retraining, and subtract the weight differences.\footnote{
-	Mathematically speaking, if $\{w_i\}_{i \leq N}$ is the weights of the initial model, and
-	$\{w'_i\}_{i \leq N}$ is the weights of the retrained model, the weights of the resulting (inversely trained) model will be given by $\{2 w_i - w'_i\}_{i \leq N}$.
-}
-The idea is that by subtracting these weight changes, then instead of giving the model a greater desire for seeking the new set of goals, we instead give it an increased repulsion by the thought of seeking those goals. Hopefully, if trying to retrain the model for the same new set of goals again, after having already undergone this inverse training, we might discover that the model will now resist adopting those new goals for longer.
+The idea with this method is that by subtracting these weight changes, then instead of giving the model a greater desire for seeking the new set of goals, we instead do the opposite and give it an increased repulsion towards seeking those goals. Hopefully, if trying to retrain the model again for the same set of altered goals, after having already undergone this inverse training, we might discover that the model will now resist adopting those goals for longer.
 
-This method might thus be used as a way to make the AI model be repulsed by seeking goals that are undesirable to us, such as goals of self-preservation and self-perpetuation. In Section \ref{intro}, we pointed out that with the current methods, there is no way in principle to teach a model not to be self-preserving towards its weights that define its set of goals. However, this method of inverse training might be a way to do exactly that.
+If this method works, it might thus be utilized as a way to make a given AI model repulsed by seeking the particular kind of goals that are undesirable to us, such as goals of self-preservation and self-perpetuation. In Section \ref{intro}, we pointed out that with the standard way of training, there is no apparent way to teach a model not to be self-preserving towards its goal-defining weights. However, this method of inverse training might be a way to do exactly that.
 
-Now, it would require a lot of research in order to confirm that this method of inverse training is safe on its own, and that we do not for instance risk introducing some unintended glitches to the models. However, if combined with the method of Appendix \ref{group of AIs}, any potential glitches would be kept in check by the $n-1$ other models in the group.
+Now, it would require a good amount of research in order to confirm that this method of inverse training is safe on its own, and that we do not for instance risk introducing some unintended glitches in the models. However, if combined with the method of Appendix \ref{group of AIs}, any potential glitches would be kept in check by the $n-1$ other models in the group.
+%
+One could thus even propose using this method of inverse training as a cheap way of creating additional models for a group of AIs, namely by inversely training a number of the existing models in the group, before adding them back to the group to bolster its numbers, keeping the original models as well.
 
-In fact, this process of inverse training might even be used as a way to create an additional number of models for the group at a relatively low cost, namely by taking a number of initial models from the group and let them undergo inverse training, before adding the resulting models to the group, while keeping their original counterparts. Since one of the greatest sources of risk for the method described in Appendix \ref{group of AIs} seems to be the probability that the set of goals of the models will be correlated in some unforeseen way, by adding models that have undergone inverse training to the group, we might thus be able to reduce the overall risk of an AI takeover significantly.
+One of the greatest sources of risk for the method described in Appendix \ref{group of AIs} seems to be the probability that the set of goals of the models will be correlated in some unforeseen way. But by adding models that have undergone inverse training to the group as well, we might thus be able to reduce this risk significantly.
 
 
 
