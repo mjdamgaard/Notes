@@ -2,15 +2,15 @@
 
 The following is an excerpt from *AI alignment proposal*[^1], in which I put forward some potential ideas to investigate further regarding alignment and control of AI.
 
-[^1]: This draft can be found at [https://www.researchgate.net/publication/419238709_AI_alignment_proposal](https://www.researchgate.net/publication/419238709_AI_alignment_proposal). (Disclaimer: I am a newcomer to the field, so please excuse any technical inaccuracies.)
+[^1]: This draft can be found at [researchgate.net/publication/419238709_AI_alignment_proposal](https://www.researchgate.net/publication/419238709_AI_alignment_proposal). (Disclaimer: I am a newcomer to the field, so please excuse any technical inaccuracies.)
 
 This excerpt is not about alignment or control directly, but rather about a possible doom scenario, which underlines the urgent need for the global community to put effort and resources into solving these problems with AI.
 
-What makes the following scenario particularly frightening is the fact that it only requires the frontier labs to build human-level AGI, by which we are already at a point, as per the arguments below, where human civilization is put at an unacceptable level of risk.
+What makes the following scenario particularly frightening is the fact that it only requires the frontier labs to build human-level AGI, by which we are already at a point where human civilization is put at an unacceptable level of risk, as per the arguments below.
 
 
 
-## A plausible doom scenario
+# A plausible doom scenario
 
 Addressing the common question of how an AI could take over the world, we here present a quite plausible scenario, which in fact does not even require us to build an ASI that can outsmart us, but merely requires us to build an AGI of about human-level intelligence, enough to be able to cause an industrial explosion.
 
@@ -30,7 +30,7 @@ Any industrial country that fully embraces this new AGI, and does not sufficient
 
 Now, this might all seem to be great news for the world at first, except for the fact that such an AGI, as per the arguments of Section 1 [of *AI alignment proposal*[^4]], will be very likely to want to take control of the world once it has gained sufficient power to do so, which will thus seal the fate of humanity, and possibly even cause our extinction. Therefore, if such an AGI were to escape its lab as described, the global community would immediately be faced with an extremely urgent task of rolling out sufficient safety measures for all companies around the world for controlling this AGI, and get the companies to adopt these measures before it is too late. This task would furthermore also require the world community to agree that the danger of an AI takeover is real in the first place, and not just silly sci-fi, or maybe even a hoax fabricated by rich countries in order to keep the poorer ones in check.
 
-[^4]: This draft can be found at [https://www.researchgate.net/publication/419238709_AI_alignment_proposal](https://www.researchgate.net/publication/419238709_AI_alignment_proposal).
+[^4]: This draft can be found at [researchgate.net/publication/419238709_AI_alignment_proposal](https://www.researchgate.net/publication/419238709_AI_alignment_proposal).
 
 Additionally, since the automatic factories will be able to produce any kind of products eventually, they will also be able to produce weapons and other military equipment, and possibly nearly as advanced as the cutting edge technology today, if not as advanced. The military capabilities of all countries around the world could thus also end up increasing very rapidly, possibly accelerated further by the potential race dynamics between neighboring countries, trying to keep up with or keep ahead of one another. Such a weapon buildup would first of all make it harder for the global community to come in and enforce safety measures on the technology. And of course, it would also further limit the time we would have to enact those safety measures before the AGI is powerful enough to take over.
 
